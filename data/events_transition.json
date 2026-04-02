@@ -1,0 +1,1991 @@
+[
+    {
+        "id":  "internship_interview",
+        "phase":  "transition",
+        "title":  "Internship Interview Challenge",
+        "description":  "You are in a high-pressure interview and receive a difficult scenario question.",
+        "category":  "interview",
+        "tags":  [
+                     "transition",
+                     "stress",
+                     "professional"
+                 ],
+        "allowed_locations":  [
+                                  "entretien"
+                              ],
+        "allowed_hours":  {
+                              "start":  8,
+                              "end":  15
+                          },
+        "required_conditions":  {
+                                    "phaseIn":  [
+                                                    "transition"
+                                                ]
+                                },
+        "repeatable":  true,
+        "weight":  6,
+        "cooldown":  30,
+        "choices":  [
+                        {
+                            "id":  "ramble_answer",
+                            "text":  "Answer quickly without structure",
+                            "duration":  1,
+                            "level_label":  "poor",
+                            "effects":  {
+                                            "pillars":  {
+                                                            "present":  -3,
+                                                            "positivite":  -4
+                                                        },
+                                            "skills":  {
+                                                           "gestion_stress":  -4,
+                                                           "comportement_professionnel":  -3
+                                                       },
+                                            "satisfaction":  -4
+                                        },
+                            "feedback_text":  "Speed replaced clarity. The answer sounded unprepared."
+                        },
+                        {
+                            "id":  "structured_response",
+                            "text":  "Pause, structure response, and connect to examples",
+                            "duration":  1,
+                            "set_location":  "entretien",
+                            "level_label":  "good",
+                            "quality_modifiers":  [
+                                                      {
+                                                          "if":  {
+                                                                     "skills":  {
+                                                                                    "gestion_stress":  {
+                                                                                                           "min":  55
+                                                                                                       },
+                                                                                    "comportement_professionnel":  {
+                                                                                                                       "min":  50
+                                                                                                                   }
+                                                                                }
+                                                                 },
+                                                          "set_level_label":  "excellent",
+                                                          "effect_multiplier":  1.18
+                                                      }
+                                                  ],
+                            "effects":  {
+                                            "pillars":  {
+                                                            "integrite":  3,
+                                                            "present":  3,
+                                                            "positivite":  2
+                                                        },
+                                            "skills":  {
+                                                           "gestion_stress":  4,
+                                                           "comportement_professionnel":  4,
+                                                           "gestion_changements":  2
+                                                       },
+                                            "satisfaction":  4
+                                        },
+                            "set_flags":  [
+                                              "interview_passed"
+                                          ],
+                            "feedback_text":  "Calm structure made your competence visible under pressure."
+                        },
+                        {
+                            "id":  "ask_clarifying_question",
+                            "text":  "Ask a clarifying question before answering",
+                            "duration":  1,
+                            "level_label":  "good",
+                            "effects":  {
+                                            "pillars":  {
+                                                            "integrite":  2,
+                                                            "limites":  2
+                                                        },
+                                            "skills":  {
+                                                           "relations_interpersonnelles":  3,
+                                                           "resolution_problemes":  3
+                                                       },
+                                            "satisfaction":  3
+                                        },
+                            "feedback_text":  "You showed active listening and reduced ambiguity."
+                        }
+                    ]
+    },
+    {
+        "id":  "job_search_fatigue",
+        "phase":  "transition",
+        "title":  "Job Search Fatigue",
+        "description":  "After multiple rejections, motivation drops and uncertainty increases.",
+        "category":  "adaptation",
+        "tags":  [
+                     "job-search",
+                     "resilience",
+                     "mindset"
+                 ],
+        "allowed_locations":  [
+                                  "maison",
+                                  "cafe",
+                                  "bibliotheque"
+                              ],
+        "allowed_hours":  {
+                              "start":  18,
+                              "end":  22
+                          },
+        "required_conditions":  {
+                                    "phaseIn":  [
+                                                    "transition"
+                                                ]
+                                },
+        "repeatable":  true,
+        "weight":  5,
+        "cooldown":  20,
+        "choices":  [
+                        {
+                            "id":  "doom_scroll",
+                            "text":  "Scroll endlessly and compare yourself to others",
+                            "duration":  2,
+                            "level_label":  "poor",
+                            "effects":  {
+                                            "pillars":  {
+                                                            "positivite":  -6,
+                                                            "present":  -4,
+                                                            "besoins":  -2
+                                                        },
+                                            "skills":  {
+                                                           "gestion_stress":  -3,
+                                                           "gestion_changements":  -3
+                                                       },
+                                            "satisfaction":  -5
+                                        },
+                            "feedback_text":  "Comparison drained focus and emotional energy."
+                        },
+                        {
+                            "id":  "review_strategy",
+                            "text":  "Review CV strategy and improve one application",
+                            "duration":  2,
+                            "set_location":  "bibliotheque",
+                            "level_label":  "good",
+                            "effects":  {
+                                            "pillars":  {
+                                                            "integrite":  2,
+                                                            "present":  3,
+                                                            "positivite":  2
+                                                        },
+                                            "skills":  {
+                                                           "comportement_professionnel":  4,
+                                                           "resolution_problemes":  3,
+                                                           "gestion_changements":  2
+                                                       },
+                                            "satisfaction":  3
+                                        },
+                            "set_flags":  [
+                                              "application_improved"
+                                          ],
+                            "feedback_text":  "You converted frustration into measurable progress."
+                        },
+                        {
+                            "id":  "mentor_call",
+                            "text":  "Call a mentor and ask for targeted feedback",
+                            "duration":  1,
+                            "level_label":  "excellent",
+                            "requirements":  {
+                                                 "skills":  {
+                                                                "relations_interpersonnelles":  {
+                                                                                                    "min":  38
+                                                                                                }
+                                                            }
+                                             },
+                            "effects":  {
+                                            "pillars":  {
+                                                            "reseau_relationnel":  4,
+                                                            "positivite":  3
+                                                        },
+                                            "skills":  {
+                                                           "relations_interpersonnelles":  3,
+                                                           "gestion_changements":  3,
+                                                           "comportement_professionnel":  2
+                                                       },
+                                            "satisfaction":  4
+                                        },
+                            "feedback_text":  "You sought perspective and accelerated your learning loop."
+                        }
+                    ]
+    },
+    {
+        "id":  "internship_day",
+        "phase":  "transition",
+        "title":  "Internship Task Ambiguity",
+        "description":  "Your supervisor gives a vague task with a short deadline.",
+        "category":  "internship",
+        "tags":  [
+                     "internship",
+                     "communication",
+                     "adaptability"
+                 ],
+        "allowed_locations":  [
+                                  "stage",
+                                  "travail"
+                              ],
+        "allowed_hours":  {
+                              "start":  9,
+                              "end":  17
+                          },
+        "required_conditions":  {
+                                    "phaseIn":  [
+                                                    "transition"
+                                                ]
+                                },
+        "repeatable":  true,
+        "weight":  6,
+        "cooldown":  18,
+        "choices":  [
+                        {
+                            "id":  "guess_and_rush",
+                            "text":  "Guess requirements and rush the task",
+                            "duration":  2,
+                            "level_label":  "poor",
+                            "effects":  {
+                                            "pillars":  {
+                                                            "integrite":  -3,
+                                                            "present":  -2
+                                                        },
+                                            "skills":  {
+                                                           "comportement_professionnel":  -4,
+                                                           "gestion_changements":  -2
+                                                       },
+                                            "satisfaction":  -3
+                                        },
+                            "feedback_text":  "Fast output without alignment increased risk of rework."
+                        },
+                        {
+                            "id":  "clarify_then_execute",
+                            "text":  "Clarify scope, then execute with checkpoints",
+                            "duration":  2,
+                            "set_location":  "stage",
+                            "level_label":  "excellent",
+                            "effects":  {
+                                            "pillars":  {
+                                                            "integrite":  3,
+                                                            "limites":  2,
+                                                            "present":  3
+                                                        },
+                                            "skills":  {
+                                                           "comportement_professionnel":  4,
+                                                           "gestion_changements":  4,
+                                                           "resolution_problemes":  2
+                                                       },
+                                            "satisfaction":  4
+                                        },
+                            "set_flags":  [
+                                              "internship_done"
+                                          ],
+                            "feedback_text":  "You balanced speed with clarity and earned professional trust."
+                        },
+                        {
+                            "id":  "silent_overwork",
+                            "text":  "Stay silent and overwork to compensate",
+                            "duration":  3,
+                            "level_label":  "acceptable",
+                            "quality_modifiers":  [
+                                                      {
+                                                          "if":  {
+                                                                     "pillars":  {
+                                                                                     "besoins":  {
+                                                                                                     "max":  35
+                                                                                                 }
+                                                                                 }
+                                                                 },
+                                                          "set_level_label":  "poor",
+                                                          "effect_multiplier":  1.2
+                                                      }
+                                                  ],
+                            "effects":  {
+                                            "pillars":  {
+                                                            "besoins":  -7,
+                                                            "limites":  -5,
+                                                            "positivite":  -2
+                                                        },
+                                            "skills":  {
+                                                           "gestion_stress":  -2,
+                                                           "comportement_professionnel":  1
+                                                       },
+                                            "satisfaction":  -2
+                                        },
+                            "feedback_text":  "You delivered, but weak boundaries made your routine fragile."
+                        }
+                    ]
+    },
+    {
+        "id":  "networking_invitation",
+        "phase":  "transition",
+        "title":  "Unexpected Networking Invitation",
+        "description":  "A former teacher invites you to a professional meetup tonight.",
+        "category":  "networking",
+        "tags":  [
+                     "transition",
+                     "network",
+                     "opportunity"
+                 ],
+        "allowed_locations":  [
+                                  "cafe",
+                                  "maison"
+                              ],
+        "allowed_hours":  {
+                              "start":  18,
+                              "end":  22
+                          },
+        "required_conditions":  {
+                                    "phaseIn":  [
+                                                    "transition"
+                                                ]
+                                },
+        "blocked_conditions":  null,
+        "repeatable":  true,
+        "weight":  3,
+        "cooldown":  24,
+        "narrative_text":  "Opportunities often come when energy is low. Prioritization matters.",
+        "skill_relation":  [
+                               "relations_interpersonnelles",
+                               "comportement_professionnel"
+                           ],
+        "priority_level":  "medium",
+        "choices":  [
+                        {
+                            "id":  "attend_with_intent",
+                            "text":  "Attend with a clear introduction and two learning goals",
+                            "duration":  2,
+                            "set_location":  "cafe",
+                            "level_label":  "excellent",
+                            "effects":  {
+                                            "pillars":  {
+                                                            "reseau_relationnel":  5,
+                                                            "positivite":  2
+                                                        },
+                                            "skills":  {
+                                                           "relations_interpersonnelles":  4,
+                                                           "comportement_professionnel":  3,
+                                                           "gestion_changements":  2
+                                                       },
+                                            "satisfaction":  4
+                                        },
+                            "requirements":  null,
+                            "hidden_if":  null,
+                            "next_event_id":  "internship_interview",
+                            "set_flags":  [
+                                              "networking_done"
+                                          ],
+                            "clear_flags":  [
+
+                                            ],
+                            "consequence_queue":  [
+
+                                                  ],
+                            "feedback_text":  "You invested in long-term opportunity with strategic presence."
+                        },
+                        {
+                            "id":  "decline_and_recover",
+                            "text":  "Decline politely and recover for tomorrow",
+                            "duration":  1,
+                            "set_location":  "maison",
+                            "level_label":  "acceptable",
+                            "effects":  {
+                                            "pillars":  {
+                                                            "besoins":  3,
+                                                            "present":  2
+                                                        },
+                                            "skills":  {
+                                                           "gestion_stress":  2
+                                                       },
+                                            "satisfaction":  1
+                                        },
+                            "requirements":  null,
+                            "hidden_if":  null,
+                            "next_event_id":  null,
+                            "set_flags":  [
+
+                                          ],
+                            "clear_flags":  [
+
+                                            ],
+                            "consequence_queue":  [
+
+                                                  ],
+                            "feedback_text":  "You protected energy, but passed on a connection opportunity."
+                        }
+                    ]
+    },
+    {
+        "id":  "first_offer_negotiation",
+        "phase":  "transition",
+        "title":  "First Offer Negotiation",
+        "description":  "You receive a first offer with unclear role expectations and moderate pay.",
+        "category":  "negotiation",
+        "tags":  [
+                     "transition",
+                     "offer",
+                     "boundaries"
+                 ],
+        "allowed_locations":  [
+                                  "maison",
+                                  "cafe"
+                              ],
+        "allowed_hours":  {
+                              "start":  17,
+                              "end":  22
+                          },
+        "required_conditions":  {
+                                    "phaseIn":  [
+                                                    "transition"
+                                                ],
+                                    "flagsAny":  [
+                                                     "interview_passed",
+                                                     "application_improved"
+                                                 ]
+                                },
+        "blocked_conditions":  null,
+        "repeatable":  true,
+        "weight":  4,
+        "cooldown":  28,
+        "priority_level":  "high",
+        "choices":  [
+                        {
+                            "id":  "accept_without_questions",
+                            "text":  "Accept quickly without clarifying expectations",
+                            "duration":  1,
+                            "level_label":  "acceptable",
+                            "effects":  {
+                                            "pillars":  {
+                                                            "present":  1,
+                                                            "limites":  -3,
+                                                            "integrite":  -1
+                                                        },
+                                            "skills":  {
+                                                           "comportement_professionnel":  1,
+                                                           "gestion_changements":  -1
+                                                       },
+                                            "satisfaction":  -1
+                                        },
+                            "requirements":  null,
+                            "hidden_if":  null,
+                            "set_flags":  [
+                                              "offer_accepted_fast"
+                                          ],
+                            "feedback_text":  "You reduced uncertainty now, but left important details unresolved."
+                        },
+                        {
+                            "id":  "ask_for_scope_and_timeline",
+                            "text":  "Ask for scope clarity, growth path, and timeline",
+                            "duration":  1,
+                            "level_label":  "excellent",
+                            "effects":  {
+                                            "pillars":  {
+                                                            "limites":  4,
+                                                            "integrite":  3,
+                                                            "present":  2
+                                                        },
+                                            "skills":  {
+                                                           "comportement_professionnel":  4,
+                                                           "relations_interpersonnelles":  2,
+                                                           "gestion_conflits":  2
+                                                       },
+                                            "satisfaction":  4
+                                        },
+                            "requirements":  {
+                                                 "skills":  {
+                                                                "comportement_professionnel":  {
+                                                                                                   "min":  40
+                                                                                               }
+                                                            }
+                                             },
+                            "hidden_if":  null,
+                            "set_flags":  [
+                                              "offer_negotiated"
+                                          ],
+                            "feedback_text":  "You acted professionally and protected long-term fit."
+                        }
+                    ]
+    },
+    {
+        "id":  "internship_feedback_session",
+        "phase":  "transition",
+        "title":  "Internship Feedback Session",
+        "description":  "Your supervisor provides critical feedback and asks for your response plan.",
+        "category":  "feedback",
+        "tags":  [
+                     "transition",
+                     "growth",
+                     "professionalism"
+                 ],
+        "allowed_locations":  [
+                                  "stage",
+                                  "travail"
+                              ],
+        "allowed_hours":  {
+                              "start":  10,
+                              "end":  18
+                          },
+        "required_conditions":  {
+                                    "phaseIn":  [
+                                                    "transition"
+                                                ]
+                                },
+        "blocked_conditions":  null,
+        "repeatable":  true,
+        "weight":  5,
+        "cooldown":  18,
+        "skill_relation":  [
+                               "gestion_changements",
+                               "comportement_professionnel"
+                           ],
+        "choices":  [
+                        {
+                            "id":  "defend_ego",
+                            "text":  "Defend yourself and dismiss the feedback",
+                            "duration":  1,
+                            "level_label":  "poor",
+                            "effects":  {
+                                            "pillars":  {
+                                                            "integrite":  -3,
+                                                            "positivite":  -3,
+                                                            "reseau_relationnel":  -2
+                                                        },
+                                            "skills":  {
+                                                           "gestion_changements":  -4,
+                                                           "comportement_professionnel":  -3
+                                                       },
+                                            "satisfaction":  -3
+                                        },
+                            "requirements":  null,
+                            "hidden_if":  null,
+                            "set_flags":  [
+                                              "feedback_resistance"
+                                          ],
+                            "feedback_text":  "You protected ego in the moment but blocked growth."
+                        },
+                        {
+                            "id":  "accept_and_plan",
+                            "text":  "Accept feedback and propose two concrete adjustments",
+                            "duration":  1,
+                            "level_label":  "good",
+                            "quality_modifiers":  [
+                                                      {
+                                                          "if":  {
+                                                                     "skills":  {
+                                                                                    "gestion_changements":  {
+                                                                                                                "min":  55
+                                                                                                            }
+                                                                                }
+                                                                 },
+                                                          "set_level_label":  "excellent",
+                                                          "effect_multiplier":  1.1
+                                                      }
+                                                  ],
+                            "effects":  {
+                                            "pillars":  {
+                                                            "integrite":  3,
+                                                            "present":  2,
+                                                            "positivite":  2
+                                                        },
+                                            "skills":  {
+                                                           "gestion_changements":  4,
+                                                           "comportement_professionnel":  3,
+                                                           "resolution_problemes":  2
+                                                       },
+                                            "satisfaction":  3
+                                        },
+                            "requirements":  null,
+                            "hidden_if":  null,
+                            "clear_flags":  [
+                                                "feedback_resistance"
+                                            ],
+                            "set_flags":  [
+                                              "feedback_integrated"
+                                          ],
+                            "feedback_text":  "You translated criticism into measurable development."
+                        }
+                    ]
+    },
+    {
+        "id":  "relocation_uncertainty",
+        "phase":  "transition",
+        "title":  "Relocation Uncertainty",
+        "description":  "A potential role requires moving to another city with little preparation time.",
+        "category":  "change",
+        "tags":  [
+                     "transition",
+                     "uncertainty",
+                     "planning"
+                 ],
+        "allowed_locations":  [
+                                  "maison",
+                                  "cafe"
+                              ],
+        "allowed_hours":  {
+                              "start":  18,
+                              "end":  23
+                          },
+        "required_conditions":  {
+                                    "phaseIn":  [
+                                                    "transition"
+                                                ]
+                                },
+        "blocked_conditions":  null,
+        "repeatable":  true,
+        "weight":  3,
+        "cooldown":  30,
+        "future_consequences":  [
+                                    "May unlock or block work-life opportunities"
+                                ],
+        "choices":  [
+                        {
+                            "id":  "freeze_and_delay",
+                            "text":  "Avoid deciding and delay all planning",
+                            "duration":  1,
+                            "level_label":  "poor",
+                            "effects":  {
+                                            "pillars":  {
+                                                            "present":  -4,
+                                                            "positivite":  -3,
+                                                            "integrite":  -1
+                                                        },
+                                            "skills":  {
+                                                           "gestion_changements":  -4,
+                                                           "gestion_stress":  -2
+                                                       },
+                                            "satisfaction":  -3
+                                        },
+                            "requirements":  null,
+                            "hidden_if":  null,
+                            "set_flags":  [
+                                              "change_avoided"
+                                          ],
+                            "feedback_text":  "Delay reduced immediate anxiety but increased future pressure."
+                        },
+                        {
+                            "id":  "decision_matrix",
+                            "text":  "Build a decision matrix and consult one trusted mentor",
+                            "duration":  2,
+                            "level_label":  "excellent",
+                            "effects":  {
+                                            "pillars":  {
+                                                            "present":  3,
+                                                            "integrite":  2,
+                                                            "reseau_relationnel":  2
+                                                        },
+                                            "skills":  {
+                                                           "gestion_changements":  5,
+                                                           "resolution_problemes":  3,
+                                                           "gestion_stress":  2
+                                                       },
+                                            "satisfaction":  4
+                                        },
+                            "requirements":  null,
+                            "hidden_if":  null,
+                            "clear_flags":  [
+                                                "change_avoided"
+                                            ],
+                            "set_flags":  [
+                                              "change_structured"
+                                          ],
+                            "feedback_text":  "You converted uncertainty into a structured decision process."
+                        }
+                    ]
+    },
+    {
+        "id":  "portfolio_deadline",
+        "phase":  "transition",
+        "title":  "Portfolio Submission Deadline",
+        "description":  "Your portfolio deadline is tonight and one section is incomplete.",
+        "category":  "execution",
+        "tags":  [
+                     "transition",
+                     "portfolio",
+                     "deadline"
+                 ],
+        "allowed_locations":  [
+                                  "bibliotheque",
+                                  "maison"
+                              ],
+        "allowed_hours":  {
+                              "start":  19,
+                              "end":  23
+                          },
+        "required_conditions":  {
+                                    "phaseIn":  [
+                                                    "transition"
+                                                ]
+                                },
+        "blocked_conditions":  null,
+        "repeatable":  true,
+        "weight":  5,
+        "cooldown":  20,
+        "choices":  [
+                        {
+                            "id":  "submit_incomplete",
+                            "text":  "Submit incomplete work to meet time",
+                            "duration":  1,
+                            "level_label":  "acceptable",
+                            "effects":  {
+                                            "pillars":  {
+                                                            "present":  2,
+                                                            "integrite":  -2,
+                                                            "positivite":  -2
+                                                        },
+                                            "skills":  {
+                                                           "comportement_professionnel":  -1,
+                                                           "gestion_stress":  1
+                                                       },
+                                            "satisfaction":  -1
+                                        },
+                            "requirements":  null,
+                            "hidden_if":  null,
+                            "set_flags":  [
+                                              "portfolio_incomplete"
+                                          ],
+                            "feedback_text":  "You met the clock, but quality and confidence dipped."
+                        },
+                        {
+                            "id":  "trim_scope_high_quality",
+                            "text":  "Trim scope and deliver a polished core portfolio",
+                            "duration":  2,
+                            "set_location":  "bibliotheque",
+                            "level_label":  "excellent",
+                            "effects":  {
+                                            "pillars":  {
+                                                            "integrite":  3,
+                                                            "present":  3,
+                                                            "positivite":  2
+                                                        },
+                                            "skills":  {
+                                                           "resolution_problemes":  4,
+                                                           "comportement_professionnel":  3,
+                                                           "gestion_stress":  2
+                                                       },
+                                            "satisfaction":  4
+                                        },
+                            "requirements":  null,
+                            "hidden_if":  null,
+                            "clear_flags":  [
+                                                "portfolio_incomplete"
+                                            ],
+                            "set_flags":  [
+                                              "portfolio_quality_delivery"
+                                          ],
+                            "feedback_text":  "You made a strategic scope decision and protected quality."
+                        }
+                    ]
+    },
+    {
+        "id":  "transition_cv_customization_push",
+        "phase":  "transition",
+        "title":  "CV Customization Push",
+        "description":  "You found a strong opportunity but your CV needs tailoring.",
+        "category":  "job-search",
+        "tags":  [
+                     "transition",
+                     "cv",
+                     "application"
+                 ],
+        "allowed_locations":  [
+                                  "maison",
+                                  "bibliotheque"
+                              ],
+        "allowed_hours":  {
+                              "start":  17,
+                              "end":  22
+                          },
+        "required_conditions":  {
+                                    "phaseIn":  [
+                                                    "transition"
+                                                ]
+                                },
+        "repeatable":  true,
+        "weight":  5,
+        "cooldown":  10,
+        "choices":  [
+                        {
+                            "id":  "send_generic_cv",
+                            "text":  "Send a generic CV quickly",
+                            "duration":  1,
+                            "level_label":  "acceptable",
+                            "effects":  {
+                                            "pillars":  {
+                                                            "present":  1,
+                                                            "integrite":  -1
+                                                        },
+                                            "skills":  {
+                                                           "comportement_professionnel":  -1,
+                                                           "resolution_problemes":  0
+                                                       },
+                                            "satisfaction":  0
+                                        },
+                            "feedback_text":  "Fast submission lowered your competitive edge."
+                        },
+                        {
+                            "id":  "tailor_cv_for_role",
+                            "text":  "Tailor CV to role requirements",
+                            "duration":  2,
+                            "level_label":  "excellent",
+                            "effects":  {
+                                            "pillars":  {
+                                                            "present":  3,
+                                                            "integrite":  2,
+                                                            "positivite":  1
+                                                        },
+                                            "skills":  {
+                                                           "comportement_professionnel":  3,
+                                                           "resolution_problemes":  2
+                                                       },
+                                            "satisfaction":  3
+                                        },
+                            "feedback_text":  "Targeted effort increased your application quality."
+                        }
+                    ]
+    },
+    {
+        "id":  "transition_cover_letter_quality",
+        "phase":  "transition",
+        "title":  "Cover Letter Quality",
+        "description":  "A recruiter requests a short motivation letter today.",
+        "category":  "communication",
+        "tags":  [
+                     "transition",
+                     "writing",
+                     "career"
+                 ],
+        "allowed_locations":  [
+                                  "maison",
+                                  "cafe",
+                                  "bibliotheque"
+                              ],
+        "allowed_hours":  {
+                              "start":  10,
+                              "end":  21
+                          },
+        "required_conditions":  {
+                                    "phaseIn":  [
+                                                    "transition"
+                                                ]
+                                },
+        "repeatable":  true,
+        "weight":  4,
+        "cooldown":  12,
+        "choices":  [
+                        {
+                            "id":  "copy_template_without_edit",
+                            "text":  "Copy a template without personalization",
+                            "duration":  1,
+                            "level_label":  "poor",
+                            "effects":  {
+                                            "pillars":  {
+                                                            "integrite":  -2,
+                                                            "present":  -1
+                                                        },
+                                            "skills":  {
+                                                           "comportement_professionnel":  -2,
+                                                           "relations_interpersonnelles":  -1
+                                                       },
+                                            "satisfaction":  -1
+                                        },
+                            "feedback_text":  "Your message sounded generic and weak."
+                        },
+                        {
+                            "id":  "write_clear_story",
+                            "text":  "Write a clear and authentic story",
+                            "duration":  2,
+                            "level_label":  "good",
+                            "effects":  {
+                                            "pillars":  {
+                                                            "integrite":  2,
+                                                            "present":  2,
+                                                            "positivite":  1
+                                                        },
+                                            "skills":  {
+                                                           "comportement_professionnel":  2,
+                                                           "relations_interpersonnelles":  2,
+                                                           "intelligence_emotionnelle":  1
+                                                       },
+                                            "satisfaction":  2
+                                        },
+                            "feedback_text":  "Authentic communication strengthened your profile."
+                        }
+                    ]
+    },
+    {
+        "id":  "transition_mock_interview_session",
+        "phase":  "transition",
+        "title":  "Mock Interview Session",
+        "description":  "A friend offers to run a mock interview with you.",
+        "category":  "preparation",
+        "tags":  [
+                     "transition",
+                     "interview",
+                     "practice"
+                 ],
+        "allowed_locations":  [
+                                  "maison",
+                                  "cafe",
+                                  "entretien"
+                              ],
+        "allowed_hours":  {
+                              "start":  9,
+                              "end":  20
+                          },
+        "required_conditions":  {
+                                    "phaseIn":  [
+                                                    "transition"
+                                                ]
+                                },
+        "repeatable":  true,
+        "weight":  5,
+        "cooldown":  10,
+        "choices":  [
+                        {
+                            "id":  "avoid_mock_due_anxiety",
+                            "text":  "Avoid practice because of anxiety",
+                            "duration":  1,
+                            "level_label":  "poor",
+                            "effects":  {
+                                            "pillars":  {
+                                                            "present":  -2,
+                                                            "positivite":  -2
+                                                        },
+                                            "skills":  {
+                                                           "gestion_stress":  -2,
+                                                           "comportement_professionnel":  -1
+                                                       },
+                                            "satisfaction":  -2
+                                        },
+                            "feedback_text":  "Avoidance protected comfort, not readiness."
+                        },
+                        {
+                            "id":  "practice_and_review",
+                            "text":  "Practice and review your answers",
+                            "duration":  2,
+                            "level_label":  "excellent",
+                            "effects":  {
+                                            "pillars":  {
+                                                            "present":  3,
+                                                            "positivite":  2,
+                                                            "integrite":  1
+                                                        },
+                                            "skills":  {
+                                                           "gestion_stress":  3,
+                                                           "comportement_professionnel":  2,
+                                                           "resolution_problemes":  1
+                                                       },
+                                            "satisfaction":  3
+                                        },
+                            "feedback_text":  "Practice improved both confidence and clarity."
+                        }
+                    ]
+    },
+    {
+        "id":  "transition_linkedin_cleanup",
+        "phase":  "transition",
+        "title":  "Profile Cleanup Day",
+        "description":  "Your public profile is outdated right before recruiter outreach.",
+        "category":  "branding",
+        "tags":  [
+                     "transition",
+                     "profile",
+                     "network"
+                 ],
+        "allowed_locations":  [
+                                  "maison",
+                                  "cafe"
+                              ],
+        "allowed_hours":  {
+                              "start":  12,
+                              "end":  22
+                          },
+        "required_conditions":  {
+                                    "phaseIn":  [
+                                                    "transition"
+                                                ]
+                                },
+        "repeatable":  true,
+        "weight":  3,
+        "cooldown":  14,
+        "choices":  [
+                        {
+                            "id":  "leave_profile_outdated",
+                            "text":  "Leave profile unchanged",
+                            "duration":  1,
+                            "level_label":  "acceptable",
+                            "effects":  {
+                                            "pillars":  {
+                                                            "present":  -1,
+                                                            "positivite":  -1
+                                                        },
+                                            "skills":  {
+                                                           "comportement_professionnel":  -1
+                                                       },
+                                            "satisfaction":  -1
+                                        },
+                            "feedback_text":  "No immediate effort, but fewer opportunities later."
+                        },
+                        {
+                            "id":  "refresh_profile_and_projects",
+                            "text":  "Refresh headline, summary, and projects",
+                            "duration":  2,
+                            "level_label":  "good",
+                            "effects":  {
+                                            "pillars":  {
+                                                            "present":  2,
+                                                            "integrite":  1,
+                                                            "reseau_relationnel":  1
+                                                        },
+                                            "skills":  {
+                                                           "comportement_professionnel":  2,
+                                                           "relations_interpersonnelles":  1
+                                                       },
+                                            "satisfaction":  2
+                                        },
+                            "feedback_text":  "A cleaner profile improved your professional signal."
+                        }
+                    ]
+    },
+    {
+        "id":  "transition_reference_request",
+        "phase":  "transition",
+        "title":  "Reference Request",
+        "description":  "You need a strong reference from a former supervisor.",
+        "category":  "networking",
+        "tags":  [
+                     "transition",
+                     "reference",
+                     "communication"
+                 ],
+        "allowed_locations":  [
+                                  "maison",
+                                  "cafe",
+                                  "travail"
+                              ],
+        "allowed_hours":  {
+                              "start":  9,
+                              "end":  21
+                          },
+        "required_conditions":  {
+                                    "phaseIn":  [
+                                                    "transition"
+                                                ]
+                                },
+        "repeatable":  true,
+        "weight":  4,
+        "cooldown":  18,
+        "choices":  [
+                        {
+                            "id":  "last_minute_request",
+                            "text":  "Ask at the last minute with no context",
+                            "duration":  1,
+                            "level_label":  "poor",
+                            "effects":  {
+                                            "pillars":  {
+                                                            "reseau_relationnel":  -2,
+                                                            "integrite":  -1
+                                                        },
+                                            "skills":  {
+                                                           "relations_interpersonnelles":  -2,
+                                                           "comportement_professionnel":  -1
+                                                       },
+                                            "satisfaction":  -1
+                                        },
+                            "feedback_text":  "A rushed request reduced goodwill and quality."
+                        },
+                        {
+                            "id":  "structured_reference_request",
+                            "text":  "Share context and timeline respectfully",
+                            "duration":  1,
+                            "level_label":  "excellent",
+                            "effects":  {
+                                            "pillars":  {
+                                                            "reseau_relationnel":  3,
+                                                            "integrite":  2
+                                                        },
+                                            "skills":  {
+                                                           "relations_interpersonnelles":  2,
+                                                           "comportement_professionnel":  2
+                                                       },
+                                            "satisfaction":  2
+                                        },
+                            "feedback_text":  "Clear context made it easy for others to support you."
+                        }
+                    ]
+    },
+    {
+        "id":  "transition_financial_planning_gap",
+        "phase":  "transition",
+        "title":  "Financial Planning Gap",
+        "description":  "Transition months become expensive and uncertain.",
+        "category":  "planning",
+        "tags":  [
+                     "transition",
+                     "budget",
+                     "stress"
+                 ],
+        "allowed_locations":  [
+                                  "maison"
+                              ],
+        "allowed_hours":  {
+                              "start":  18,
+                              "end":  23
+                          },
+        "required_conditions":  {
+                                    "phaseIn":  [
+                                                    "transition"
+                                                ]
+                                },
+        "repeatable":  true,
+        "weight":  4,
+        "cooldown":  16,
+        "choices":  [
+                        {
+                            "id":  "ignore_budget_signals",
+                            "text":  "Ignore spending and hope for the best",
+                            "duration":  1,
+                            "level_label":  "poor",
+                            "effects":  {
+                                            "pillars":  {
+                                                            "besoins":  -3,
+                                                            "present":  -2,
+                                                            "positivite":  -2
+                                                        },
+                                            "skills":  {
+                                                           "gestion_stress":  -2,
+                                                           "resolution_problemes":  -1
+                                                       },
+                                            "satisfaction":  -2
+                                        },
+                            "feedback_text":  "Avoidance increased pressure and uncertainty."
+                        },
+                        {
+                            "id":  "build_simple_budget_plan",
+                            "text":  "Build a simple budget and weekly check-in",
+                            "duration":  2,
+                            "level_label":  "good",
+                            "effects":  {
+                                            "pillars":  {
+                                                            "besoins":  2,
+                                                            "present":  3,
+                                                            "positivite":  1
+                                                        },
+                                            "skills":  {
+                                                           "resolution_problemes":  2,
+                                                           "gestion_stress":  2
+                                                       },
+                                            "satisfaction":  2
+                                        },
+                            "feedback_text":  "Planning reduced anxiety and improved control."
+                        }
+                    ]
+    },
+    {
+        "id":  "transition_skill_gap_upskilling",
+        "phase":  "transition",
+        "title":  "Skill Gap Upskilling",
+        "description":  "Job descriptions highlight one missing core skill.",
+        "category":  "learning",
+        "tags":  [
+                     "transition",
+                     "skills",
+                     "growth"
+                 ],
+        "allowed_locations":  [
+                                  "bibliotheque",
+                                  "maison"
+                              ],
+        "allowed_hours":  {
+                              "start":  10,
+                              "end":  22
+                          },
+        "required_conditions":  {
+                                    "phaseIn":  [
+                                                    "transition"
+                                                ]
+                                },
+        "repeatable":  true,
+        "weight":  5,
+        "cooldown":  14,
+        "choices":  [
+                        {
+                            "id":  "complain_without_action",
+                            "text":  "Complain about requirements without acting",
+                            "duration":  1,
+                            "level_label":  "poor",
+                            "effects":  {
+                                            "pillars":  {
+                                                            "positivite":  -3,
+                                                            "present":  -2
+                                                        },
+                                            "skills":  {
+                                                           "gestion_changements":  -2,
+                                                           "resolution_problemes":  -1
+                                                       },
+                                            "satisfaction":  -2
+                                        },
+                            "feedback_text":  "Frustration grew while the gap remained."
+                        },
+                        {
+                            "id":  "start_micro_learning_plan",
+                            "text":  "Start a small focused learning plan",
+                            "duration":  2,
+                            "level_label":  "good",
+                            "effects":  {
+                                            "pillars":  {
+                                                            "present":  3,
+                                                            "positivite":  2,
+                                                            "integrite":  1
+                                                        },
+                                            "skills":  {
+                                                           "gestion_changements":  2,
+                                                           "resolution_problemes":  2,
+                                                           "comportement_professionnel":  1
+                                                       },
+                                            "satisfaction":  2
+                                        },
+                            "feedback_text":  "Small consistent progress rebuilt momentum."
+                        }
+                    ]
+    },
+    {
+        "id":  "transition_rejection_email_response",
+        "phase":  "transition",
+        "title":  "Rejection Email Response",
+        "description":  "You receive another rejection after reaching final stage.",
+        "category":  "resilience",
+        "tags":  [
+                     "transition",
+                     "rejection",
+                     "mindset"
+                 ],
+        "allowed_locations":  [
+                                  "maison",
+                                  "cafe",
+                                  "mosquee"
+                              ],
+        "allowed_hours":  {
+                              "start":  17,
+                              "end":  23
+                          },
+        "required_conditions":  {
+                                    "phaseIn":  [
+                                                    "transition"
+                                                ]
+                                },
+        "repeatable":  true,
+        "weight":  5,
+        "cooldown":  12,
+        "choices":  [
+                        {
+                            "id":  "internalize_failure",
+                            "text":  "Internalize it as personal failure",
+                            "duration":  1,
+                            "level_label":  "poor",
+                            "effects":  {
+                                            "pillars":  {
+                                                            "positivite":  -4,
+                                                            "present":  -2
+                                                        },
+                                            "skills":  {
+                                                           "gestion_stress":  -2,
+                                                           "intelligence_emotionnelle":  -1
+                                                       },
+                                            "satisfaction":  -3
+                                        },
+                            "feedback_text":  "You absorbed the setback without extracting lessons."
+                        },
+                        {
+                            "id":  "reflect_and_adjust",
+                            "text":  "Reflect, extract lessons, and adjust approach",
+                            "duration":  2,
+                            "level_label":  "excellent",
+                            "effects":  {
+                                            "pillars":  {
+                                                            "positivite":  3,
+                                                            "present":  2,
+                                                            "integrite":  1
+                                                        },
+                                            "skills":  {
+                                                           "gestion_stress":  2,
+                                                           "gestion_changements":  2,
+                                                           "intelligence_emotionnelle":  1
+                                                       },
+                                            "satisfaction":  3
+                                        },
+                            "feedback_text":  "You converted rejection into strategy."
+                        }
+                    ]
+    },
+    {
+        "id":  "transition_offer_comparison",
+        "phase":  "transition",
+        "title":  "Offer Comparison",
+        "description":  "Two opportunities appear with different trade-offs.",
+        "category":  "decision",
+        "tags":  [
+                     "transition",
+                     "career",
+                     "priorities"
+                 ],
+        "allowed_locations":  [
+                                  "maison",
+                                  "cafe"
+                              ],
+        "allowed_hours":  {
+                              "start":  18,
+                              "end":  23
+                          },
+        "required_conditions":  {
+                                    "phaseIn":  [
+                                                    "transition"
+                                                ]
+                                },
+        "repeatable":  true,
+        "weight":  3,
+        "cooldown":  20,
+        "choices":  [
+                        {
+                            "id":  "choose_fast_without_criteria",
+                            "text":  "Choose quickly without criteria",
+                            "duration":  1,
+                            "level_label":  "acceptable",
+                            "effects":  {
+                                            "pillars":  {
+                                                            "present":  -1,
+                                                            "integrite":  -1
+                                                        },
+                                            "skills":  {
+                                                           "resolution_problemes":  -1,
+                                                           "gestion_changements":  -1
+                                                       },
+                                            "satisfaction":  -1
+                                        },
+                            "feedback_text":  "Speed helped now, but fit may suffer later."
+                        },
+                        {
+                            "id":  "score_options_by_values",
+                            "text":  "Score options by values and growth",
+                            "duration":  2,
+                            "level_label":  "good",
+                            "effects":  {
+                                            "pillars":  {
+                                                            "valeurs":  2,
+                                                            "present":  2,
+                                                            "integrite":  1
+                                                        },
+                                            "skills":  {
+                                                           "resolution_problemes":  2,
+                                                           "gestion_changements":  2
+                                                       },
+                                            "satisfaction":  2
+                                        },
+                            "feedback_text":  "Structured criteria improved long-term alignment."
+                        }
+                    ]
+    },
+    {
+        "id":  "transition_network_followup",
+        "phase":  "transition",
+        "title":  "Network Follow-up",
+        "description":  "You met useful contacts but have not followed up yet.",
+        "category":  "networking",
+        "tags":  [
+                     "transition",
+                     "relationships",
+                     "opportunity"
+                 ],
+        "allowed_locations":  [
+                                  "maison",
+                                  "cafe"
+                              ],
+        "allowed_hours":  {
+                              "start":  18,
+                              "end":  22
+                          },
+        "required_conditions":  {
+                                    "phaseIn":  [
+                                                    "transition"
+                                                ]
+                                },
+        "repeatable":  true,
+        "weight":  4,
+        "cooldown":  14,
+        "choices":  [
+                        {
+                            "id":  "forget_followup",
+                            "text":  "Forget follow-up and move on",
+                            "duration":  1,
+                            "level_label":  "poor",
+                            "effects":  {
+                                            "pillars":  {
+                                                            "reseau_relationnel":  -3,
+                                                            "present":  -1
+                                                        },
+                                            "skills":  {
+                                                           "relations_interpersonnelles":  -2
+                                                       },
+                                            "satisfaction":  -1
+                                        },
+                            "feedback_text":  "Potential opportunities faded from inactivity."
+                        },
+                        {
+                            "id":  "send_targeted_followup",
+                            "text":  "Send short personalized follow-up messages",
+                            "duration":  1,
+                            "level_label":  "good",
+                            "effects":  {
+                                            "pillars":  {
+                                                            "reseau_relationnel":  3,
+                                                            "integrite":  1
+                                                        },
+                                            "skills":  {
+                                                           "relations_interpersonnelles":  2,
+                                                           "comportement_professionnel":  1
+                                                       },
+                                            "satisfaction":  2
+                                        },
+                            "feedback_text":  "Consistent follow-up kept your network active."
+                        }
+                    ]
+    },
+    {
+        "id":  "transition_application_batching",
+        "phase":  "transition",
+        "title":  "Application Batching",
+        "description":  "You can send targeted applications in a focused batch.",
+        "category":  "job-search",
+        "tags":  [
+                     "transition",
+                     "applications",
+                     "focus"
+                 ],
+        "allowed_locations":  [
+                                  "maison",
+                                  "bibliotheque",
+                                  "cafe"
+                              ],
+        "allowed_hours":  {
+                              "start":  7,
+                              "end":  22
+                          },
+        "required_conditions":  {
+                                    "phaseIn":  [
+                                                    "transition"
+                                                ]
+                                },
+        "repeatable":  true,
+        "weight":  5,
+        "cooldown":  8,
+        "choices":  [
+                        {
+                            "id":  "send_targeted_batch",
+                            "text":  "Send 2 targeted applications",
+                            "duration":  2,
+                            "level_label":  "good",
+                            "effects":  {
+                                            "pillars":  {
+                                                            "present":  2,
+                                                            "positivite":  1
+                                                        },
+                                            "skills":  {
+                                                           "comportement_professionnel":  2,
+                                                           "resolution_problemes":  1
+                                                       },
+                                            "satisfaction":  2
+                                        },
+                            "feedback_text":  "Focused batching improved quality and momentum."
+                        },
+                        {
+                            "id":  "random_mass_apply",
+                            "text":  "Mass-apply randomly",
+                            "duration":  1,
+                            "level_label":  "acceptable",
+                            "effects":  {
+                                            "pillars":  {
+                                                            "present":  -1
+                                                        },
+                                            "skills":  {
+                                                           "comportement_professionnel":  -1
+                                                       },
+                                            "satisfaction":  -1
+                                        },
+                            "feedback_text":  "Volume increased, but fit quality dropped."
+                        }
+                    ]
+    },
+    {
+        "id":  "transition_recruiter_message_reply",
+        "phase":  "transition",
+        "title":  "Recruiter Message Reply",
+        "description":  "A recruiter sends a message requiring a timely professional response.",
+        "category":  "communication",
+        "tags":  [
+                     "transition",
+                     "recruiter",
+                     "professionalism"
+                 ],
+        "allowed_locations":  [
+                                  "maison",
+                                  "cafe",
+                                  "travail"
+                              ],
+        "allowed_hours":  {
+                              "start":  8,
+                              "end":  22
+                          },
+        "required_conditions":  {
+                                    "phaseIn":  [
+                                                    "transition"
+                                                ]
+                                },
+        "repeatable":  true,
+        "weight":  4,
+        "cooldown":  10,
+        "choices":  [
+                        {
+                            "id":  "professional_reply",
+                            "text":  "Send a clear professional reply",
+                            "duration":  1,
+                            "level_label":  "good",
+                            "effects":  {
+                                            "pillars":  {
+                                                            "integrite":  1,
+                                                            "reseau_relationnel":  2
+                                                        },
+                                            "skills":  {
+                                                           "comportement_professionnel":  2,
+                                                           "relations_interpersonnelles":  1
+                                                       },
+                                            "satisfaction":  2
+                                        },
+                            "feedback_text":  "Strong communication kept the opportunity active."
+                        },
+                        {
+                            "id":  "late_vague_reply",
+                            "text":  "Reply late with vague details",
+                            "duration":  1,
+                            "level_label":  "poor",
+                            "effects":  {
+                                            "pillars":  {
+                                                            "reseau_relationnel":  -2,
+                                                            "present":  -1
+                                                        },
+                                            "skills":  {
+                                                           "comportement_professionnel":  -2
+                                                       },
+                                            "satisfaction":  -1
+                                        },
+                            "feedback_text":  "Delay and ambiguity weakened your signal."
+                        }
+                    ]
+    },
+    {
+        "id":  "transition_skill_portfolio_update",
+        "phase":  "transition",
+        "title":  "Skill Portfolio Update",
+        "description":  "Your portfolio needs recent evidence of your capabilities.",
+        "category":  "portfolio",
+        "tags":  [
+                     "transition",
+                     "portfolio",
+                     "skills"
+                 ],
+        "allowed_locations":  [
+                                  "maison",
+                                  "bibliotheque"
+                              ],
+        "allowed_hours":  {
+                              "start":  9,
+                              "end":  22
+                          },
+        "required_conditions":  {
+                                    "phaseIn":  [
+                                                    "transition"
+                                                ]
+                                },
+        "repeatable":  true,
+        "weight":  4,
+        "cooldown":  9,
+        "choices":  [
+                        {
+                            "id":  "update_one_project_case",
+                            "text":  "Update one strong project case",
+                            "duration":  2,
+                            "level_label":  "excellent",
+                            "effects":  {
+                                            "pillars":  {
+                                                            "integrite":  2,
+                                                            "present":  2
+                                                        },
+                                            "skills":  {
+                                                           "comportement_professionnel":  2,
+                                                           "resolution_problemes":  2
+                                                       },
+                                            "satisfaction":  2
+                                        },
+                            "feedback_text":  "Concrete proof raised your profile quality."
+                        },
+                        {
+                            "id":  "delay_portfolio_update",
+                            "text":  "Delay portfolio updates",
+                            "duration":  1,
+                            "level_label":  "acceptable",
+                            "effects":  {
+                                            "pillars":  {
+                                                            "present":  -1
+                                                        },
+                                            "skills":  {
+                                                           "gestion_changements":  -1
+                                                       },
+                                            "satisfaction":  -1
+                                        },
+                            "feedback_text":  "No update means slower opportunity conversion."
+                        }
+                    ]
+    },
+    {
+        "id":  "transition_network_meetup_prep",
+        "phase":  "transition",
+        "title":  "Networking Meetup Prep",
+        "description":  "You can prepare your intro before meeting new professionals.",
+        "category":  "networking",
+        "tags":  [
+                     "transition",
+                     "network",
+                     "preparation"
+                 ],
+        "allowed_locations":  [
+                                  "maison",
+                                  "cafe"
+                              ],
+        "allowed_hours":  {
+                              "start":  16,
+                              "end":  22
+                          },
+        "required_conditions":  {
+                                    "phaseIn":  [
+                                                    "transition"
+                                                ]
+                                },
+        "repeatable":  true,
+        "weight":  3,
+        "cooldown":  11,
+        "choices":  [
+                        {
+                            "id":  "prepare_intro_points",
+                            "text":  "Prepare intro and two value points",
+                            "duration":  1,
+                            "level_label":  "good",
+                            "effects":  {
+                                            "pillars":  {
+                                                            "reseau_relationnel":  2,
+                                                            "positivite":  1
+                                                        },
+                                            "skills":  {
+                                                           "relations_interpersonnelles":  2,
+                                                           "comportement_professionnel":  1
+                                                       },
+                                            "satisfaction":  2
+                                        },
+                            "feedback_text":  "Preparation improved confidence and relevance."
+                        },
+                        {
+                            "id":  "show_up_unprepared",
+                            "text":  "Show up unprepared",
+                            "duration":  1,
+                            "level_label":  "poor",
+                            "effects":  {
+                                            "pillars":  {
+                                                            "reseau_relationnel":  -1,
+                                                            "present":  -1
+                                                        },
+                                            "skills":  {
+                                                           "relations_interpersonnelles":  -1
+                                                       },
+                                            "satisfaction":  -1
+                                        },
+                            "feedback_text":  "Without preparation, your interactions felt weaker."
+                        }
+                    ]
+    },
+    {
+        "id":  "transition_mindset_reset_after_setback",
+        "phase":  "transition",
+        "title":  "Mindset Reset After Setback",
+        "description":  "A setback hits your confidence and motivation.",
+        "category":  "resilience",
+        "tags":  [
+                     "transition",
+                     "mindset",
+                     "resilience"
+                 ],
+        "allowed_locations":  [
+                                  "maison",
+                                  "mosquee",
+                                  "salle_de_sport"
+                              ],
+        "allowed_hours":  {
+                              "start":  17,
+                              "end":  23
+                          },
+        "required_conditions":  {
+                                    "phaseIn":  [
+                                                    "transition"
+                                                ]
+                                },
+        "repeatable":  true,
+        "weight":  4,
+        "cooldown":  9,
+        "choices":  [
+                        {
+                            "id":  "reset_with_reflection",
+                            "text":  "Reflect, reset, and commit next action",
+                            "duration":  1,
+                            "level_label":  "good",
+                            "effects":  {
+                                            "pillars":  {
+                                                            "positivite":  2,
+                                                            "present":  1,
+                                                            "valeurs":  1
+                                                        },
+                                            "skills":  {
+                                                           "gestion_stress":  2,
+                                                           "intelligence_emotionnelle":  1
+                                                       },
+                                            "satisfaction":  2
+                                        },
+                            "feedback_text":  "You stabilized emotionally and moved forward."
+                        },
+                        {
+                            "id":  "spiral_after_setback",
+                            "text":  "Spiral into self-doubt",
+                            "duration":  1,
+                            "level_label":  "poor",
+                            "effects":  {
+                                            "pillars":  {
+                                                            "positivite":  -3,
+                                                            "present":  -1
+                                                        },
+                                            "skills":  {
+                                                           "gestion_stress":  -2,
+                                                           "intelligence_emotionnelle":  -1
+                                                       },
+                                            "satisfaction":  -2
+                                        },
+                            "feedback_text":  "Emotional spiral delayed recovery and action."
+                        }
+                    ]
+    },
+    {
+        "id":  "transition_chain_referral_intro",
+        "phase":  "transition",
+        "title":  "Referral Introduction",
+        "description":  "A mentor offers to refer you to a hiring manager.",
+        "category":  "chain",
+        "tags":  [
+                     "transition",
+                     "network",
+                     "career"
+                 ],
+        "allowed_locations":  [
+                                  "maison",
+                                  "cafe"
+                              ],
+        "allowed_hours":  {
+                              "start":  17,
+                              "end":  22
+                          },
+        "required_conditions":  {
+                                    "phaseIn":  [
+                                                    "transition"
+                                                ]
+                                },
+        "repeatable":  false,
+        "weight":  3,
+        "cooldown":  0,
+        "choices":  [
+                        {
+                            "id":  "prepare_referral_packet",
+                            "text":  "Prepare a concise referral packet",
+                            "duration":  1,
+                            "level_label":  "good",
+                            "effects":  {
+                                            "pillars":  {
+                                                            "reseau_relationnel":  2,
+                                                            "integrite":  1
+                                                        },
+                                            "skills":  {
+                                                           "comportement_professionnel":  2,
+                                                           "relations_interpersonnelles":  1
+                                                       },
+                                            "satisfaction":  2
+                                        },
+                            "set_flags":  [
+                                              "transition_chain_referral_started"
+                                          ],
+                            "next_event_id":  "transition_chain_case_challenge",
+                            "feedback_text":  "You transformed a contact into a concrete opportunity."
+                        },
+                        {
+                            "id":  "delay_referral_response",
+                            "text":  "Delay response for days",
+                            "duration":  1,
+                            "level_label":  "poor",
+                            "effects":  {
+                                            "pillars":  {
+                                                            "reseau_relationnel":  -2,
+                                                            "present":  -1
+                                                        },
+                                            "skills":  {
+                                                           "comportement_professionnel":  -2
+                                                       },
+                                            "satisfaction":  -1
+                                        },
+                            "feedback_text":  "Slow follow-up weakened momentum."
+                        }
+                    ]
+    },
+    {
+        "id":  "transition_chain_case_challenge",
+        "phase":  "transition",
+        "title":  "Referral Case Challenge",
+        "description":  "The hiring team sends you a short practical case task.",
+        "category":  "chain",
+        "tags":  [
+                     "transition",
+                     "case",
+                     "assessment"
+                 ],
+        "allowed_locations":  [
+                                  "maison",
+                                  "bibliotheque"
+                              ],
+        "allowed_hours":  {
+                              "start":  9,
+                              "end":  22
+                          },
+        "required_conditions":  {
+                                    "phaseIn":  [
+                                                    "transition"
+                                                ],
+                                    "flagsAll":  [
+                                                     "transition_chain_referral_started"
+                                                 ]
+                                },
+        "repeatable":  false,
+        "weight":  2,
+        "cooldown":  0,
+        "choices":  [
+                        {
+                            "id":  "structured_case_submission",
+                            "text":  "Submit a structured case with assumptions",
+                            "duration":  2,
+                            "level_label":  "excellent",
+                            "effects":  {
+                                            "pillars":  {
+                                                            "present":  2,
+                                                            "integrite":  2,
+                                                            "positivite":  1
+                                                        },
+                                            "skills":  {
+                                                           "resolution_problemes":  3,
+                                                           "comportement_professionnel":  2,
+                                                           "gestion_stress":  1
+                                                       },
+                                            "satisfaction":  3
+                                        },
+                            "set_flags":  [
+                                              "transition_chain_case_passed"
+                                          ],
+                            "next_event_id":  "transition_chain_offer_negotiation",
+                            "feedback_text":  "Clear reasoning made your capability visible."
+                        },
+                        {
+                            "id":  "rush_case_submission",
+                            "text":  "Rush the case without review",
+                            "duration":  1,
+                            "level_label":  "acceptable",
+                            "effects":  {
+                                            "pillars":  {
+                                                            "present":  -1,
+                                                            "integrite":  -1
+                                                        },
+                                            "skills":  {
+                                                           "resolution_problemes":  -1,
+                                                           "gestion_stress":  -1
+                                                       },
+                                            "satisfaction":  -1
+                                        },
+                            "feedback_text":  "Speed hurt quality at a key moment."
+                        }
+                    ]
+    },
+    {
+        "id":  "transition_chain_offer_negotiation",
+        "phase":  "transition",
+        "title":  "Offer Call Negotiation",
+        "description":  "You receive a verbal offer and must respond professionally.",
+        "category":  "chain",
+        "tags":  [
+                     "transition",
+                     "offer",
+                     "negotiation"
+                 ],
+        "allowed_locations":  [
+                                  "maison",
+                                  "cafe"
+                              ],
+        "allowed_hours":  {
+                              "start":  17,
+                              "end":  23
+                          },
+        "required_conditions":  {
+                                    "phaseIn":  [
+                                                    "transition"
+                                                ],
+                                    "flagsAll":  [
+                                                     "transition_chain_case_passed"
+                                                 ]
+                                },
+        "repeatable":  false,
+        "weight":  2,
+        "cooldown":  0,
+        "choices":  [
+                        {
+                            "id":  "negotiate_offer_professionally",
+                            "text":  "Clarify scope and negotiate professionally",
+                            "duration":  1,
+                            "level_label":  "excellent",
+                            "effects":  {
+                                            "pillars":  {
+                                                            "limites":  2,
+                                                            "integrite":  2,
+                                                            "reseau_relationnel":  1
+                                                        },
+                                            "skills":  {
+                                                           "comportement_professionnel":  3,
+                                                           "gestion_conflits":  2,
+                                                           "relations_interpersonnelles":  1
+                                                       },
+                                            "satisfaction":  3
+                                        },
+                            "set_flags":  [
+                                              "interview_passed",
+                                              "internship_done"
+                                          ],
+                            "feedback_text":  "You closed the chain with confidence and clarity."
+                        },
+                        {
+                            "id":  "accept_without_questions_chain",
+                            "text":  "Accept instantly without questions",
+                            "duration":  1,
+                            "level_label":  "acceptable",
+                            "effects":  {
+                                            "pillars":  {
+                                                            "limites":  -1,
+                                                            "present":  1
+                                                        },
+                                            "skills":  {
+                                                           "comportement_professionnel":  1
+                                                       },
+                                            "satisfaction":  0
+                                        },
+                            "feedback_text":  "You moved fast, but left uncertainty unresolved."
+                        }
+                    ]
+    }
+]

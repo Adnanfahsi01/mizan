@@ -1,0 +1,33 @@
+{
+  "datasetVersion": "1.1.0",
+  "gameTitle": "Mizan - Transition Life Simulator",
+  "defaultLocation": "maison",
+  "time": {
+    "dayStartHour": 6,
+    "dayEndHour": 23
+  },
+  "defaults": {
+    "pillarStart": 55,
+    "skillStart": 35,
+    "satisfactionStart": 55
+  },
+  "satisfaction": {
+    "balancePenaltyFactor": 0.65,
+    "lowPillarThreshold": 30,
+    "lowPillarPenalty": 2.8,
+    "skillContributionFactor": 0.22
+  },
+  "qualityLabels": ["poor", "acceptable", "good", "excellent"],
+  "recap": {
+    "maxHistoryItems": 12,
+    "adviceTemplates": [
+      "Protect your weakest pillar early tomorrow.",
+      "Trade speed for clarity when stress rises.",
+      "Use relationships as a support system, not as a fallback."
+    ]
+  },
+  "future": {
+    "weeklySystemEnabled": true,
+    "temporaryModifiersEnabled": true
+  }
+}

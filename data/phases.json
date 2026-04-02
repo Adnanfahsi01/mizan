@@ -1,0 +1,67 @@
+[
+  {
+    "id": "school",
+    "label": "Phase 1 - School Life",
+    "contextual_events": ["school_conflict", "exam_stress", "group_project"],
+    "goals": [
+      "Build foundational discipline and emotional control",
+      "Handle school conflicts and exam pressure",
+      "Prepare for internship transition"
+    ],
+    "milestones": [
+      "Handle one conflict constructively",
+      "Show consistency under exam stress",
+      "Complete one team leadership challenge"
+    ],
+    "next_phase_conditions": {
+      "dayMin": 5,
+      "skills": {
+        "gestion_stress": { "min": 45 },
+        "relations_interpersonnelles": { "min": 42 }
+      },
+      "flagsAll": ["school_milestone_done"]
+    }
+  },
+  {
+    "id": "transition",
+    "label": "Phase 2 - Transition Period",
+    "contextual_events": ["internship_interview", "job_search_fatigue", "internship_day"],
+    "goals": [
+      "Succeed in internship and interview contexts",
+      "Adapt to uncertainty and changing roles",
+      "Strengthen professional behavior"
+    ],
+    "milestones": [
+      "Pass a high-pressure interview decision",
+      "Complete internship adaptation event",
+      "Convert one rejection cycle into strategy"
+    ],
+    "next_phase_conditions": {
+      "dayMin": 10,
+      "skills": {
+        "comportement_professionnel": { "min": 50 },
+        "gestion_changements": { "min": 48 }
+      },
+      "flagsAll": ["interview_passed", "internship_done"]
+    }
+  },
+  {
+    "id": "work",
+    "label": "Phase 3 - Work Life",
+    "contextual_events": ["work_deadline", "difficult_colleague", "presentation_and_meeting"],
+    "goals": [
+      "Lead under pressure",
+      "Collaborate with difficult colleagues",
+      "Sustain performance with life balance"
+    ],
+    "milestones": [
+      "Resolve one professional conflict constructively",
+      "Lead one meeting with structure",
+      "Deliver under deadline without burnout"
+    ],
+    "next_phase_conditions": {
+      "dayMin": 14,
+      "flagsAll": ["work_cycle_complete"]
+    }
+  }
+]

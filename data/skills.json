@@ -1,0 +1,12 @@
+[
+  { "id": "comportement_professionnel", "label": "Comportement professionnel", "color": "#80b5ff", "start": 35 },
+  { "id": "relations_interpersonnelles", "label": "Relations interpersonnelles", "color": "#87d8a2", "start": 35 },
+  { "id": "leadership", "label": "Leadership", "color": "#f5ba6f", "start": 35 },
+  { "id": "management_equipe", "label": "Management equipe", "color": "#ff9b9b", "start": 35 },
+  { "id": "resolution_problemes", "label": "Resolution problemes", "color": "#8dd1ea", "start": 35 },
+  { "id": "gestion_conflits", "label": "Gestion conflits", "color": "#d9a6ff", "start": 35 },
+  { "id": "gestion_stress", "label": "Gestion stress", "color": "#7fdcb4", "start": 35 },
+  { "id": "gestion_changements", "label": "Gestion changements", "color": "#f0d276", "start": 35 },
+  { "id": "intelligence_emotionnelle", "label": "Intelligence emotionnelle", "color": "#ff8fa7", "start": 35 },
+  { "id": "intelligence_spirituelle", "label": "Intelligence spirituelle", "color": "#86d5ff", "start": 35 }
+]

@@ -1,0 +1,1991 @@
+[
+    {
+        "id":  "work_deadline",
+        "phase":  "work",
+        "title":  "Critical Deadline Compression",
+        "description":  "A client moved the deadline forward and your team is already overloaded.",
+        "category":  "deadline",
+        "tags":  [
+                     "work",
+                     "pressure",
+                     "prioritization"
+                 ],
+        "allowed_locations":  [
+                                  "travail"
+                              ],
+        "allowed_hours":  {
+                              "start":  9,
+                              "end":  18
+                          },
+        "required_conditions":  {
+                                    "phaseIn":  [
+                                                    "work"
+                                                ]
+                                },
+        "repeatable":  true,
+        "weight":  7,
+        "cooldown":  16,
+        "choices":  [
+                        {
+                            "id":  "pressure_team",
+                            "text":  "Push team hard without planning",
+                            "duration":  2,
+                            "level_label":  "poor",
+                            "effects":  {
+                                            "pillars":  {
+                                                            "reseau_relationnel":  -6,
+                                                            "positivite":  -4,
+                                                            "limites":  -3
+                                                        },
+                                            "skills":  {
+                                                           "leadership":  -3,
+                                                           "management_equipe":  -4,
+                                                           "gestion_stress":  -2
+                                                       },
+                                            "satisfaction":  -5
+                                        },
+                            "feedback_text":  "Pressure without structure hurt morale and quality."
+                        },
+                        {
+                            "id":  "prioritize_and_delegate",
+                            "text":  "Prioritize tasks and delegate transparently",
+                            "duration":  2,
+                            "set_location":  "travail",
+                            "level_label":  "excellent",
+                            "requirements":  {
+                                                 "skills":  {
+                                                                "management_equipe":  {
+                                                                                          "min":  48
+                                                                                      }
+                                                            }
+                                             },
+                            "effects":  {
+                                            "pillars":  {
+                                                            "limites":  3,
+                                                            "reseau_relationnel":  3,
+                                                            "present":  2
+                                                        },
+                                            "skills":  {
+                                                           "leadership":  4,
+                                                           "management_equipe":  5,
+                                                           "resolution_problemes":  3
+                                                       },
+                                            "satisfaction":  5
+                                        },
+                            "set_flags":  [
+                                              "work_cycle_complete"
+                                          ],
+                            "feedback_text":  "You converted urgency into a coordinated plan with realistic ownership."
+                        },
+                        {
+                            "id":  "do_it_all_yourself",
+                            "text":  "Take all critical tasks yourself",
+                            "duration":  3,
+                            "level_label":  "acceptable",
+                            "quality_modifiers":  [
+                                                      {
+                                                          "if":  {
+                                                                     "pillars":  {
+                                                                                     "besoins":  {
+                                                                                                     "max":  30
+                                                                                                 }
+                                                                                 }
+                                                                 },
+                                                          "set_level_label":  "poor",
+                                                          "effect_multiplier":  1.25
+                                                      }
+                                                  ],
+                            "effects":  {
+                                            "pillars":  {
+                                                            "besoins":  -8,
+                                                            "limites":  -6,
+                                                            "integrite":  1
+                                                        },
+                                            "skills":  {
+                                                           "resolution_problemes":  3,
+                                                           "management_equipe":  -2
+                                                       },
+                                            "satisfaction":  -2
+                                        },
+                            "feedback_text":  "Hero mode gave short-term control but damaged your long-term balance."
+                        }
+                    ]
+    },
+    {
+        "id":  "difficult_colleague",
+        "phase":  "work",
+        "title":  "Difficult Colleague Escalation",
+        "description":  "A colleague publicly dismisses your idea during a meeting.",
+        "category":  "conflict",
+        "tags":  [
+                     "work",
+                     "conflict",
+                     "communication"
+                 ],
+        "allowed_locations":  [
+                                  "travail",
+                                  "cafe"
+                              ],
+        "allowed_hours":  {
+                              "start":  10,
+                              "end":  19
+                          },
+        "required_conditions":  {
+                                    "phaseIn":  [
+                                                    "work"
+                                                ]
+                                },
+        "repeatable":  true,
+        "weight":  6,
+        "cooldown":  14,
+        "choices":  [
+                        {
+                            "id":  "public_rebuttal",
+                            "text":  "Attack back in public",
+                            "duration":  1,
+                            "level_label":  "poor",
+                            "effects":  {
+                                            "pillars":  {
+                                                            "reseau_relationnel":  -7,
+                                                            "integrite":  -2,
+                                                            "positivite":  -3
+                                                        },
+                                            "skills":  {
+                                                           "gestion_conflits":  -5,
+                                                           "intelligence_emotionnelle":  -4
+                                                       },
+                                            "satisfaction":  -4
+                                        },
+                            "feedback_text":  "Escalation shifted focus from solutions to ego defense."
+                        },
+                        {
+                            "id":  "deescalate_private",
+                            "text":  "Acknowledge concern and propose a private follow-up",
+                            "duration":  1,
+                            "set_location":  "cafe",
+                            "level_label":  "good",
+                            "requirements":  {
+                                                 "skills":  {
+                                                                "gestion_conflits":  {
+                                                                                         "min":  45
+                                                                                     }
+                                                            }
+                                             },
+                            "effects":  {
+                                            "pillars":  {
+                                                            "reseau_relationnel":  4,
+                                                            "integrite":  2,
+                                                            "present":  2
+                                                        },
+                                            "skills":  {
+                                                           "gestion_conflits":  4,
+                                                           "intelligence_emotionnelle":  3,
+                                                           "relations_interpersonnelles":  2
+                                                       },
+                                            "satisfaction":  4
+                                        },
+                            "feedback_text":  "You preserved professional climate while keeping your point alive."
+                        },
+                        {
+                            "id":  "seek_mediator",
+                            "text":  "Request manager mediation with documented facts",
+                            "duration":  1,
+                            "level_label":  "excellent",
+                            "effects":  {
+                                            "pillars":  {
+                                                            "limites":  3,
+                                                            "integrite":  3
+                                                        },
+                                            "skills":  {
+                                                           "comportement_professionnel":  4,
+                                                           "gestion_conflits":  3
+                                                       },
+                                            "satisfaction":  3
+                                        },
+                            "feedback_text":  "You used formal channels and protected standards under tension."
+                        }
+                    ]
+    },
+    {
+        "id":  "presentation_and_meeting",
+        "phase":  "work",
+        "title":  "Lead a High-Stakes Meeting",
+        "description":  "You must present project status and align cross-functional teams.",
+        "category":  "leadership",
+        "tags":  [
+                     "work",
+                     "presentation",
+                     "leadership"
+                 ],
+        "allowed_locations":  [
+                                  "travail"
+                              ],
+        "allowed_hours":  {
+                              "start":  11,
+                              "end":  17
+                          },
+        "required_conditions":  {
+                                    "phaseIn":  [
+                                                    "work"
+                                                ]
+                                },
+        "repeatable":  true,
+        "weight":  5,
+        "cooldown":  24,
+        "choices":  [
+                        {
+                            "id":  "improvise_without_data",
+                            "text":  "Improvise without clear data",
+                            "duration":  1,
+                            "level_label":  "poor",
+                            "effects":  {
+                                            "pillars":  {
+                                                            "integrite":  -3,
+                                                            "positivite":  -3
+                                                        },
+                                            "skills":  {
+                                                           "leadership":  -3,
+                                                           "comportement_professionnel":  -3,
+                                                           "resolution_problemes":  -2
+                                                       },
+                                            "satisfaction":  -3
+                                        },
+                            "feedback_text":  "Your message lacked structure and weakened confidence."
+                        },
+                        {
+                            "id":  "structured_facilitation",
+                            "text":  "Use a structured agenda and assign clear owners",
+                            "duration":  2,
+                            "set_location":  "travail",
+                            "level_label":  "excellent",
+                            "requirements":  {
+                                                 "skills":  {
+                                                                "leadership":  {
+                                                                                   "min":  52
+                                                                               },
+                                                                "management_equipe":  {
+                                                                                          "min":  50
+                                                                                      }
+                                                            }
+                                             },
+                            "effects":  {
+                                            "pillars":  {
+                                                            "present":  3,
+                                                            "limites":  2,
+                                                            "reseau_relationnel":  3
+                                                        },
+                                            "skills":  {
+                                                           "leadership":  5,
+                                                           "management_equipe":  4,
+                                                           "comportement_professionnel":  3,
+                                                           "resolution_problemes":  3
+                                                       },
+                                            "satisfaction":  5
+                                        },
+                            "feedback_text":  "Clear facilitation aligned stakeholders and protected execution speed."
+                        },
+                        {
+                            "id":  "avoid_lead_role",
+                            "text":  "Avoid leading and wait for others",
+                            "duration":  1,
+                            "level_label":  "acceptable",
+                            "effects":  {
+                                            "pillars":  {
+                                                            "present":  -2,
+                                                            "integrite":  -1
+                                                        },
+                                            "skills":  {
+                                                           "leadership":  -2,
+                                                           "gestion_stress":  1
+                                                       },
+                                            "satisfaction":  -1
+                                        },
+                            "feedback_text":  "You reduced stress now, but missed a growth opportunity."
+                        }
+                    ]
+    },
+    {
+        "id":  "work_boundary_check",
+        "phase":  "work",
+        "title":  "After-Hours Boundary Check",
+        "description":  "A manager asks for non-urgent work late at night. Your week has already been intense.",
+        "category":  "boundaries",
+        "tags":  [
+                     "work",
+                     "limits",
+                     "burnout"
+                 ],
+        "allowed_locations":  [
+                                  "maison",
+                                  "travail"
+                              ],
+        "allowed_hours":  {
+                              "start":  20,
+                              "end":  23
+                          },
+        "required_conditions":  {
+                                    "phaseIn":  [
+                                                    "work"
+                                                ]
+                                },
+        "blocked_conditions":  null,
+        "repeatable":  true,
+        "weight":  4,
+        "cooldown":  22,
+        "narrative_text":  "Long-term success requires boundaries, not only output.",
+        "skill_relation":  [
+                               "comportement_professionnel",
+                               "gestion_stress"
+                           ],
+        "future_consequences":  [
+                                    "Repeated overwork may reduce needs and positivity pillars"
+                                ],
+        "priority_level":  "high",
+        "choices":  [
+                        {
+                            "id":  "accept_without_limits",
+                            "text":  "Accept immediately without renegotiating scope",
+                            "duration":  2,
+                            "set_location":  "travail",
+                            "level_label":  "acceptable",
+                            "quality_modifiers":  [
+                                                      {
+                                                          "if":  {
+                                                                     "pillars":  {
+                                                                                     "besoins":  {
+                                                                                                     "max":  35
+                                                                                                 }
+                                                                                 }
+                                                                 },
+                                                          "set_level_label":  "poor",
+                                                          "effect_multiplier":  1.2
+                                                      }
+                                                  ],
+                            "effects":  {
+                                            "pillars":  {
+                                                            "besoins":  -6,
+                                                            "limites":  -5,
+                                                            "integrite":  -1
+                                                        },
+                                            "skills":  {
+                                                           "comportement_professionnel":  1,
+                                                           "gestion_stress":  -3
+                                                       },
+                                            "satisfaction":  -3
+                                        },
+                            "requirements":  null,
+                            "hidden_if":  null,
+                            "next_event_id":  null,
+                            "set_flags":  [
+                                              "overwork_pattern"
+                                          ],
+                            "clear_flags":  [
+
+                                            ],
+                            "consequence_queue":  [
+
+                                                  ],
+                            "feedback_text":  "You delivered quickly, but weakened sustainability."
+                        },
+                        {
+                            "id":  "renegotiate_deadline",
+                            "text":  "Acknowledge urgency and renegotiate a realistic delivery window",
+                            "duration":  1,
+                            "set_location":  "maison",
+                            "level_label":  "good",
+                            "requirements":  {
+                                                 "skills":  {
+                                                                "comportement_professionnel":  {
+                                                                                                   "min":  45
+                                                                                               }
+                                                            }
+                                             },
+                            "effects":  {
+                                            "pillars":  {
+                                                            "limites":  4,
+                                                            "integrite":  3,
+                                                            "besoins":  2
+                                                        },
+                                            "skills":  {
+                                                           "comportement_professionnel":  3,
+                                                           "gestion_stress":  2,
+                                                           "gestion_conflits":  2
+                                                       },
+                                            "satisfaction":  4
+                                        },
+                            "hidden_if":  null,
+                            "next_event_id":  null,
+                            "set_flags":  [
+                                              "healthy_boundary_set"
+                                          ],
+                            "clear_flags":  [
+                                                "overwork_pattern"
+                                            ],
+                            "consequence_queue":  [
+
+                                                  ],
+                            "feedback_text":  "You protected quality and wellbeing through clear professional communication."
+                        }
+                    ]
+    },
+    {
+        "id":  "onboard_new_teammate",
+        "phase":  "work",
+        "title":  "Onboard a New Teammate",
+        "description":  "A new teammate joins and needs guidance while your own tasks are busy.",
+        "category":  "mentoring",
+        "tags":  [
+                     "work",
+                     "team",
+                     "leadership"
+                 ],
+        "allowed_locations":  [
+                                  "travail"
+                              ],
+        "allowed_hours":  {
+                              "start":  9,
+                              "end":  17
+                          },
+        "required_conditions":  {
+                                    "phaseIn":  [
+                                                    "work"
+                                                ]
+                                },
+        "blocked_conditions":  null,
+        "repeatable":  true,
+        "weight":  4,
+        "cooldown":  18,
+        "priority_level":  "medium",
+        "choices":  [
+                        {
+                            "id":  "ignore_and_send_docs",
+                            "text":  "Send documents only and avoid live support",
+                            "duration":  1,
+                            "level_label":  "acceptable",
+                            "effects":  {
+                                            "pillars":  {
+                                                            "present":  1,
+                                                            "reseau_relationnel":  -2
+                                                        },
+                                            "skills":  {
+                                                           "management_equipe":  -2,
+                                                           "leadership":  -1
+                                                       },
+                                            "satisfaction":  -1
+                                        },
+                            "requirements":  null,
+                            "hidden_if":  null,
+                            "feedback_text":  "You saved time but missed a trust-building opportunity."
+                        },
+                        {
+                            "id":  "coach_with_checkpoints",
+                            "text":  "Coach with clear checkpoints and shared notes",
+                            "duration":  2,
+                            "level_label":  "excellent",
+                            "effects":  {
+                                            "pillars":  {
+                                                            "reseau_relationnel":  4,
+                                                            "integrite":  2,
+                                                            "present":  2
+                                                        },
+                                            "skills":  {
+                                                           "leadership":  4,
+                                                           "management_equipe":  4,
+                                                           "relations_interpersonnelles":  2
+                                                       },
+                                            "satisfaction":  4
+                                        },
+                            "requirements":  null,
+                            "hidden_if":  null,
+                            "set_flags":  [
+                                              "mentoring_done"
+                                          ],
+                            "feedback_text":  "You multiplied team capacity while keeping accountability clear."
+                        }
+                    ]
+    },
+    {
+        "id":  "cross_team_misalignment",
+        "phase":  "work",
+        "title":  "Cross-Team Misalignment",
+        "description":  "Another department changes priorities, putting your deliverables at risk.",
+        "category":  "coordination",
+        "tags":  [
+                     "work",
+                     "alignment",
+                     "negotiation"
+                 ],
+        "allowed_locations":  [
+                                  "travail",
+                                  "cafe"
+                              ],
+        "allowed_hours":  {
+                              "start":  10,
+                              "end":  18
+                          },
+        "required_conditions":  {
+                                    "phaseIn":  [
+                                                    "work"
+                                                ]
+                                },
+        "blocked_conditions":  null,
+        "repeatable":  true,
+        "weight":  5,
+        "cooldown":  14,
+        "choices":  [
+                        {
+                            "id":  "complain_privately",
+                            "text":  "Complain internally but avoid direct alignment",
+                            "duration":  1,
+                            "level_label":  "poor",
+                            "effects":  {
+                                            "pillars":  {
+                                                            "positivite":  -3,
+                                                            "reseau_relationnel":  -3,
+                                                            "present":  -2
+                                                        },
+                                            "skills":  {
+                                                           "gestion_conflits":  -2,
+                                                           "management_equipe":  -2
+                                                       },
+                                            "satisfaction":  -2
+                                        },
+                            "requirements":  null,
+                            "hidden_if":  null,
+                            "feedback_text":  "Frustration stayed high and coordination problems remained unresolved."
+                        },
+                        {
+                            "id":  "align_with_shared_plan",
+                            "text":  "Run a short alignment meeting and publish shared priorities",
+                            "duration":  2,
+                            "level_label":  "good",
+                            "quality_modifiers":  [
+                                                      {
+                                                          "if":  {
+                                                                     "skills":  {
+                                                                                    "management_equipe":  {
+                                                                                                              "min":  58
+                                                                                                          },
+                                                                                    "gestion_conflits":  {
+                                                                                                             "min":  50
+                                                                                                         }
+                                                                                }
+                                                                 },
+                                                          "set_level_label":  "excellent",
+                                                          "effect_multiplier":  1.12
+                                                      }
+                                                  ],
+                            "effects":  {
+                                            "pillars":  {
+                                                            "present":  3,
+                                                            "reseau_relationnel":  3,
+                                                            "integrite":  2
+                                                        },
+                                            "skills":  {
+                                                           "management_equipe":  4,
+                                                           "gestion_conflits":  3,
+                                                           "leadership":  2
+                                                       },
+                                            "satisfaction":  4
+                                        },
+                            "requirements":  null,
+                            "hidden_if":  null,
+                            "feedback_text":  "You replaced blame with alignment and execution clarity."
+                        }
+                    ]
+    },
+    {
+        "id":  "client_scope_creep",
+        "phase":  "work",
+        "title":  "Client Scope Creep Request",
+        "description":  "A client requests extra features without updating deadline or budget.",
+        "category":  "client-management",
+        "tags":  [
+                     "work",
+                     "scope",
+                     "boundaries"
+                 ],
+        "allowed_locations":  [
+                                  "travail"
+                              ],
+        "allowed_hours":  {
+                              "start":  9,
+                              "end":  18
+                          },
+        "required_conditions":  {
+                                    "phaseIn":  [
+                                                    "work"
+                                                ]
+                                },
+        "blocked_conditions":  null,
+        "repeatable":  true,
+        "weight":  5,
+        "cooldown":  16,
+        "priority_level":  "high",
+        "choices":  [
+                        {
+                            "id":  "accept_all_scope",
+                            "text":  "Accept all additions without negotiation",
+                            "duration":  1,
+                            "level_label":  "poor",
+                            "effects":  {
+                                            "pillars":  {
+                                                            "limites":  -6,
+                                                            "besoins":  -4,
+                                                            "integrite":  -1
+                                                        },
+                                            "skills":  {
+                                                           "comportement_professionnel":  -1,
+                                                           "gestion_stress":  -2
+                                                       },
+                                            "satisfaction":  -3
+                                        },
+                            "requirements":  null,
+                            "hidden_if":  null,
+                            "set_flags":  [
+                                              "scope_uncontrolled"
+                                          ],
+                            "feedback_text":  "You kept the client happy now but created unsustainable commitments."
+                        },
+                        {
+                            "id":  "propose_change_request",
+                            "text":  "Propose a formal change request with impact options",
+                            "duration":  1,
+                            "level_label":  "excellent",
+                            "effects":  {
+                                            "pillars":  {
+                                                            "limites":  4,
+                                                            "integrite":  3,
+                                                            "present":  2
+                                                        },
+                                            "skills":  {
+                                                           "comportement_professionnel":  4,
+                                                           "resolution_problemes":  3,
+                                                           "gestion_conflits":  2
+                                                       },
+                                            "satisfaction":  4
+                                        },
+                            "requirements":  {
+                                                 "skills":  {
+                                                                "comportement_professionnel":  {
+                                                                                                   "min":  50
+                                                                                               }
+                                                            }
+                                             },
+                            "hidden_if":  null,
+                            "clear_flags":  [
+                                                "scope_uncontrolled"
+                                            ],
+                            "set_flags":  [
+                                              "scope_controlled"
+                                          ],
+                            "feedback_text":  "You protected project quality using transparent professional framing."
+                        }
+                    ]
+    },
+    {
+        "id":  "quarterly_review_pressure",
+        "phase":  "work",
+        "title":  "Quarterly Performance Review",
+        "description":  "You need to present your impact, mistakes, and next-quarter plan.",
+        "category":  "review",
+        "tags":  [
+                     "work",
+                     "reflection",
+                     "growth"
+                 ],
+        "allowed_locations":  [
+                                  "travail",
+                                  "maison"
+                              ],
+        "allowed_hours":  {
+                              "start":  14,
+                              "end":  22
+                          },
+        "required_conditions":  {
+                                    "phaseIn":  [
+                                                    "work"
+                                                ]
+                                },
+        "blocked_conditions":  null,
+        "repeatable":  true,
+        "weight":  4,
+        "cooldown":  30,
+        "choices":  [
+                        {
+                            "id":  "inflate_results",
+                            "text":  "Inflate results and hide weak points",
+                            "duration":  1,
+                            "level_label":  "poor",
+                            "effects":  {
+                                            "pillars":  {
+                                                            "integrite":  -7,
+                                                            "valeurs":  -4,
+                                                            "present":  1
+                                                        },
+                                            "skills":  {
+                                                           "comportement_professionnel":  -3,
+                                                           "intelligence_emotionnelle":  -2
+                                                       },
+                                            "satisfaction":  -4
+                                        },
+                            "requirements":  null,
+                            "hidden_if":  null,
+                            "feedback_text":  "The story looked good, but your foundation weakened."
+                        },
+                        {
+                            "id":  "honest_growth_plan",
+                            "text":  "Present honest results with a focused improvement plan",
+                            "duration":  2,
+                            "level_label":  "excellent",
+                            "effects":  {
+                                            "pillars":  {
+                                                            "integrite":  5,
+                                                            "valeurs":  3,
+                                                            "positivite":  2
+                                                        },
+                                            "skills":  {
+                                                           "comportement_professionnel":  4,
+                                                           "resolution_problemes":  3,
+                                                           "gestion_stress":  2
+                                                       },
+                                            "satisfaction":  4
+                                        },
+                            "requirements":  null,
+                            "hidden_if":  null,
+                            "set_flags":  [
+                                              "review_growth_mindset"
+                                          ],
+                            "feedback_text":  "You built trust through ownership and clear forward action."
+                        }
+                    ]
+    },
+    {
+        "id":  "work_task_prioritization_conflict",
+        "phase":  "work",
+        "title":  "Task Prioritization Conflict",
+        "description":  "Two managers ask for urgent work at the same time.",
+        "category":  "priorities",
+        "tags":  [
+                     "work",
+                     "communication",
+                     "boundaries"
+                 ],
+        "allowed_locations":  [
+                                  "travail"
+                              ],
+        "allowed_hours":  {
+                              "start":  9,
+                              "end":  18
+                          },
+        "required_conditions":  {
+                                    "phaseIn":  [
+                                                    "work"
+                                                ]
+                                },
+        "repeatable":  true,
+        "weight":  6,
+        "cooldown":  12,
+        "choices":  [
+                        {
+                            "id":  "say_yes_to_both",
+                            "text":  "Say yes to both without clarification",
+                            "duration":  1,
+                            "level_label":  "poor",
+                            "effects":  {
+                                            "pillars":  {
+                                                            "limites":  -4,
+                                                            "besoins":  -2,
+                                                            "present":  -1
+                                                        },
+                                            "skills":  {
+                                                           "comportement_professionnel":  -1,
+                                                           "gestion_stress":  -2
+                                                       },
+                                            "satisfaction":  -2
+                                        },
+                            "feedback_text":  "Overcommitment created avoidable stress."
+                        },
+                        {
+                            "id":  "align_priorities_explicitly",
+                            "text":  "Align priorities with both managers",
+                            "duration":  1,
+                            "level_label":  "excellent",
+                            "effects":  {
+                                            "pillars":  {
+                                                            "limites":  3,
+                                                            "integrite":  2,
+                                                            "present":  2
+                                                        },
+                                            "skills":  {
+                                                           "comportement_professionnel":  2,
+                                                           "gestion_conflits":  2,
+                                                           "management_equipe":  1
+                                                       },
+                                            "satisfaction":  3
+                                        },
+                            "feedback_text":  "Clear alignment protected quality and trust."
+                        }
+                    ]
+    },
+    {
+        "id":  "work_documentation_debt",
+        "phase":  "work",
+        "title":  "Documentation Debt",
+        "description":  "Your team moves fast, but documentation is increasingly outdated.",
+        "category":  "quality",
+        "tags":  [
+                     "work",
+                     "process",
+                     "sustainability"
+                 ],
+        "allowed_locations":  [
+                                  "travail",
+                                  "maison"
+                              ],
+        "allowed_hours":  {
+                              "start":  10,
+                              "end":  21
+                          },
+        "required_conditions":  {
+                                    "phaseIn":  [
+                                                    "work"
+                                                ]
+                                },
+        "repeatable":  true,
+        "weight":  4,
+        "cooldown":  14,
+        "choices":  [
+                        {
+                            "id":  "ignore_docs_for_speed",
+                            "text":  "Ignore docs and keep shipping",
+                            "duration":  1,
+                            "level_label":  "acceptable",
+                            "effects":  {
+                                            "pillars":  {
+                                                            "present":  1,
+                                                            "integrite":  -2
+                                                        },
+                                            "skills":  {
+                                                           "comportement_professionnel":  -1,
+                                                           "management_equipe":  -1
+                                                       },
+                                            "satisfaction":  -1
+                                        },
+                            "feedback_text":  "Short-term speed increased long-term friction."
+                        },
+                        {
+                            "id":  "update_key_docs",
+                            "text":  "Update key docs for recurring tasks",
+                            "duration":  2,
+                            "level_label":  "good",
+                            "effects":  {
+                                            "pillars":  {
+                                                            "integrite":  2,
+                                                            "present":  2,
+                                                            "reseau_relationnel":  1
+                                                        },
+                                            "skills":  {
+                                                           "comportement_professionnel":  2,
+                                                           "management_equipe":  2
+                                                       },
+                                            "satisfaction":  2
+                                        },
+                            "feedback_text":  "Documentation improved team autonomy and consistency."
+                        }
+                    ]
+    },
+    {
+        "id":  "work_meeting_overload",
+        "phase":  "work",
+        "title":  "Meeting Overload",
+        "description":  "Your calendar is full and deep work is collapsing.",
+        "category":  "time-management",
+        "tags":  [
+                     "work",
+                     "focus",
+                     "efficiency"
+                 ],
+        "allowed_locations":  [
+                                  "travail",
+                                  "maison"
+                              ],
+        "allowed_hours":  {
+                              "start":  9,
+                              "end":  19
+                          },
+        "required_conditions":  {
+                                    "phaseIn":  [
+                                                    "work"
+                                                ]
+                                },
+        "repeatable":  true,
+        "weight":  5,
+        "cooldown":  10,
+        "choices":  [
+                        {
+                            "id":  "attend_everything",
+                            "text":  "Attend every meeting by default",
+                            "duration":  2,
+                            "level_label":  "poor",
+                            "effects":  {
+                                            "pillars":  {
+                                                            "present":  -3,
+                                                            "besoins":  -2,
+                                                            "positivite":  -1
+                                                        },
+                                            "skills":  {
+                                                           "resolution_problemes":  -1,
+                                                           "gestion_stress":  -2
+                                                       },
+                                            "satisfaction":  -2
+                                        },
+                            "feedback_text":  "You stayed responsive but lost strategic focus."
+                        },
+                        {
+                            "id":  "protect_focus_blocks",
+                            "text":  "Decline low-value meetings and protect focus blocks",
+                            "duration":  1,
+                            "level_label":  "good",
+                            "effects":  {
+                                            "pillars":  {
+                                                            "present":  3,
+                                                            "limites":  2,
+                                                            "integrite":  1
+                                                        },
+                                            "skills":  {
+                                                           "comportement_professionnel":  2,
+                                                           "resolution_problemes":  2,
+                                                           "gestion_stress":  1
+                                                       },
+                                            "satisfaction":  2
+                                        },
+                            "feedback_text":  "Intentional calendar control improved output quality."
+                        }
+                    ]
+    },
+    {
+        "id":  "work_feedback_to_manager",
+        "phase":  "work",
+        "title":  "Upward Feedback Moment",
+        "description":  "Your manager asks for honest feedback about team process.",
+        "category":  "communication",
+        "tags":  [
+                     "work",
+                     "feedback",
+                     "leadership"
+                 ],
+        "allowed_locations":  [
+                                  "travail",
+                                  "cafe"
+                              ],
+        "allowed_hours":  {
+                              "start":  11,
+                              "end":  18
+                          },
+        "required_conditions":  {
+                                    "phaseIn":  [
+                                                    "work"
+                                                ]
+                                },
+        "repeatable":  true,
+        "weight":  4,
+        "cooldown":  16,
+        "choices":  [
+                        {
+                            "id":  "vent_without_structure",
+                            "text":  "Vent frustrations without structure",
+                            "duration":  1,
+                            "level_label":  "poor",
+                            "effects":  {
+                                            "pillars":  {
+                                                            "reseau_relationnel":  -2,
+                                                            "positivite":  -2
+                                                        },
+                                            "skills":  {
+                                                           "gestion_conflits":  -1,
+                                                           "relations_interpersonnelles":  -1
+                                                       },
+                                            "satisfaction":  -1
+                                        },
+                            "feedback_text":  "Emotion was clear, but impact was limited."
+                        },
+                        {
+                            "id":  "share_specific_solutions",
+                            "text":  "Share specific observations and solutions",
+                            "duration":  1,
+                            "level_label":  "excellent",
+                            "effects":  {
+                                            "pillars":  {
+                                                            "integrite":  2,
+                                                            "reseau_relationnel":  2,
+                                                            "present":  1
+                                                        },
+                                            "skills":  {
+                                                           "relations_interpersonnelles":  2,
+                                                           "comportement_professionnel":  2,
+                                                           "leadership":  1
+                                                       },
+                                            "satisfaction":  2
+                                        },
+                            "feedback_text":  "Constructive honesty improved trust and process clarity."
+                        }
+                    ]
+    },
+    {
+        "id":  "work_cross_function_handoff",
+        "phase":  "work",
+        "title":  "Cross-Function Handoff",
+        "description":  "A handoff to another team is at risk of misalignment.",
+        "category":  "coordination",
+        "tags":  [
+                     "work",
+                     "handoff",
+                     "teamwork"
+                 ],
+        "allowed_locations":  [
+                                  "travail"
+                              ],
+        "allowed_hours":  {
+                              "start":  9,
+                              "end":  18
+                          },
+        "required_conditions":  {
+                                    "phaseIn":  [
+                                                    "work"
+                                                ]
+                                },
+        "repeatable":  true,
+        "weight":  5,
+        "cooldown":  12,
+        "choices":  [
+                        {
+                            "id":  "send_minimal_context",
+                            "text":  "Send minimal context and move on",
+                            "duration":  1,
+                            "level_label":  "acceptable",
+                            "effects":  {
+                                            "pillars":  {
+                                                            "integrite":  -1,
+                                                            "reseau_relationnel":  -1
+                                                        },
+                                            "skills":  {
+                                                           "management_equipe":  -1,
+                                                           "comportement_professionnel":  -1
+                                                       },
+                                            "satisfaction":  -1
+                                        },
+                            "feedback_text":  "Quick handoff caused downstream ambiguity."
+                        },
+                        {
+                            "id":  "run_handoff_checklist",
+                            "text":  "Run a handoff checklist and clarify ownership",
+                            "duration":  1,
+                            "level_label":  "good",
+                            "effects":  {
+                                            "pillars":  {
+                                                            "integrite":  2,
+                                                            "reseau_relationnel":  2,
+                                                            "present":  1
+                                                        },
+                                            "skills":  {
+                                                           "management_equipe":  2,
+                                                           "comportement_professionnel":  1,
+                                                           "resolution_problemes":  1
+                                                       },
+                                            "satisfaction":  2
+                                        },
+                            "feedback_text":  "Clear ownership reduced future rework."
+                        }
+                    ]
+    },
+    {
+        "id":  "work_incident_response",
+        "phase":  "work",
+        "title":  "Incident Response",
+        "description":  "A production issue appears and stakeholders are watching.",
+        "category":  "crisis",
+        "tags":  [
+                     "work",
+                     "incident",
+                     "stress"
+                 ],
+        "allowed_locations":  [
+                                  "travail",
+                                  "maison"
+                              ],
+        "allowed_hours":  {
+                              "start":  8,
+                              "end":  23
+                          },
+        "required_conditions":  {
+                                    "phaseIn":  [
+                                                    "work"
+                                                ]
+                                },
+        "repeatable":  true,
+        "weight":  6,
+        "cooldown":  14,
+        "choices":  [
+                        {
+                            "id":  "panic_and_blame",
+                            "text":  "Panic and blame teammates",
+                            "duration":  1,
+                            "level_label":  "poor",
+                            "effects":  {
+                                            "pillars":  {
+                                                            "reseau_relationnel":  -4,
+                                                            "positivite":  -2,
+                                                            "integrite":  -2
+                                                        },
+                                            "skills":  {
+                                                           "gestion_stress":  -3,
+                                                           "gestion_conflits":  -2
+                                                       },
+                                            "satisfaction":  -3
+                                        },
+                            "feedback_text":  "Blame increased noise and slowed recovery."
+                        },
+                        {
+                            "id":  "stabilize_and_communicate",
+                            "text":  "Stabilize first, then communicate clearly",
+                            "duration":  2,
+                            "level_label":  "excellent",
+                            "effects":  {
+                                            "pillars":  {
+                                                            "present":  3,
+                                                            "integrite":  2,
+                                                            "reseau_relationnel":  2
+                                                        },
+                                            "skills":  {
+                                                           "gestion_stress":  3,
+                                                           "resolution_problemes":  2,
+                                                           "comportement_professionnel":  2
+                                                       },
+                                            "satisfaction":  3
+                                        },
+                            "feedback_text":  "Calm structure accelerated resolution and trust."
+                        }
+                    ]
+    },
+    {
+        "id":  "work_learning_time_tradeoff",
+        "phase":  "work",
+        "title":  "Learning Time Trade-off",
+        "description":  "You can reserve time to upskill or keep only operational work.",
+        "category":  "growth",
+        "tags":  [
+                     "work",
+                     "learning",
+                     "career"
+                 ],
+        "allowed_locations":  [
+                                  "travail",
+                                  "maison",
+                                  "bibliotheque"
+                              ],
+        "allowed_hours":  {
+                              "start":  17,
+                              "end":  22
+                          },
+        "required_conditions":  {
+                                    "phaseIn":  [
+                                                    "work"
+                                                ]
+                                },
+        "repeatable":  true,
+        "weight":  4,
+        "cooldown":  18,
+        "choices":  [
+                        {
+                            "id":  "only_operational_tasks",
+                            "text":  "Do only urgent operations",
+                            "duration":  1,
+                            "level_label":  "acceptable",
+                            "effects":  {
+                                            "pillars":  {
+                                                            "present":  1,
+                                                            "positivite":  -1
+                                                        },
+                                            "skills":  {
+                                                           "gestion_changements":  -1,
+                                                           "resolution_problemes":  0
+                                                       },
+                                            "satisfaction":  -1
+                                        },
+                            "feedback_text":  "You stayed busy but delayed long-term growth."
+                        },
+                        {
+                            "id":  "protect_upskilling_slot",
+                            "text":  "Protect one upskilling slot this week",
+                            "duration":  2,
+                            "level_label":  "good",
+                            "effects":  {
+                                            "pillars":  {
+                                                            "present":  2,
+                                                            "positivite":  2,
+                                                            "integrite":  1
+                                                        },
+                                            "skills":  {
+                                                           "gestion_changements":  2,
+                                                           "resolution_problemes":  1,
+                                                           "leadership":  1
+                                                       },
+                                            "satisfaction":  2
+                                        },
+                            "feedback_text":  "Strategic learning increased adaptability."
+                        }
+                    ]
+    },
+    {
+        "id":  "work_remote_collaboration_friction",
+        "phase":  "work",
+        "title":  "Remote Collaboration Friction",
+        "description":  "Distributed teammates are misaligned due to async communication.",
+        "category":  "collaboration",
+        "tags":  [
+                     "work",
+                     "remote",
+                     "alignment"
+                 ],
+        "allowed_locations":  [
+                                  "maison",
+                                  "travail",
+                                  "cafe"
+                              ],
+        "allowed_hours":  {
+                              "start":  9,
+                              "end":  20
+                          },
+        "required_conditions":  {
+                                    "phaseIn":  [
+                                                    "work"
+                                                ]
+                                },
+        "repeatable":  true,
+        "weight":  5,
+        "cooldown":  12,
+        "choices":  [
+                        {
+                            "id":  "continue_async_noise",
+                            "text":  "Keep chatting without a clear decision owner",
+                            "duration":  1,
+                            "level_label":  "poor",
+                            "effects":  {
+                                            "pillars":  {
+                                                            "present":  -2,
+                                                            "reseau_relationnel":  -2
+                                                        },
+                                            "skills":  {
+                                                           "management_equipe":  -2,
+                                                           "relations_interpersonnelles":  -1
+                                                       },
+                                            "satisfaction":  -2
+                                        },
+                            "feedback_text":  "More messages did not create alignment."
+                        },
+                        {
+                            "id":  "set_sync_and_decision_log",
+                            "text":  "Run a short sync and publish a decision log",
+                            "duration":  1,
+                            "level_label":  "excellent",
+                            "effects":  {
+                                            "pillars":  {
+                                                            "present":  2,
+                                                            "reseau_relationnel":  2,
+                                                            "integrite":  1
+                                                        },
+                                            "skills":  {
+                                                           "management_equipe":  2,
+                                                           "relations_interpersonnelles":  2,
+                                                           "leadership":  1
+                                                       },
+                                            "satisfaction":  2
+                                        },
+                            "feedback_text":  "Clarity and ownership restored execution speed."
+                        }
+                    ]
+    },
+    {
+        "id":  "work_personal_boundary_evening",
+        "phase":  "work",
+        "title":  "Evening Boundary Decision",
+        "description":  "You are asked to stay late for a non-critical task again.",
+        "category":  "boundaries",
+        "tags":  [
+                     "work",
+                     "burnout",
+                     "limits"
+                 ],
+        "allowed_locations":  [
+                                  "travail",
+                                  "maison"
+                              ],
+        "allowed_hours":  {
+                              "start":  19,
+                              "end":  23
+                          },
+        "required_conditions":  {
+                                    "phaseIn":  [
+                                                    "work"
+                                                ]
+                                },
+        "repeatable":  true,
+        "weight":  4,
+        "cooldown":  14,
+        "choices":  [
+                        {
+                            "id":  "always_accept_late_work",
+                            "text":  "Always accept late work",
+                            "duration":  2,
+                            "level_label":  "poor",
+                            "effects":  {
+                                            "pillars":  {
+                                                            "besoins":  -4,
+                                                            "limites":  -4,
+                                                            "positivite":  -1
+                                                        },
+                                            "skills":  {
+                                                           "gestion_stress":  -2,
+                                                           "comportement_professionnel":  0
+                                                       },
+                                            "satisfaction":  -2
+                                        },
+                            "feedback_text":  "Consistency became unsustainable over time."
+                        },
+                        {
+                            "id":  "negotiate_delivery_window",
+                            "text":  "Negotiate a realistic delivery window",
+                            "duration":  1,
+                            "level_label":  "good",
+                            "effects":  {
+                                            "pillars":  {
+                                                            "limites":  3,
+                                                            "integrite":  2,
+                                                            "besoins":  1
+                                                        },
+                                            "skills":  {
+                                                           "comportement_professionnel":  2,
+                                                           "gestion_conflits":  1,
+                                                           "gestion_stress":  1
+                                                       },
+                                            "satisfaction":  2
+                                        },
+                            "feedback_text":  "Healthy boundaries protected both output and recovery."
+                        }
+                    ]
+    },
+    {
+        "id":  "work_mentoring_junior_question",
+        "phase":  "work",
+        "title":  "Junior Mentoring Question",
+        "description":  "A junior teammate asks for help during your busiest hour.",
+        "category":  "mentoring",
+        "tags":  [
+                     "work",
+                     "team",
+                     "leadership"
+                 ],
+        "allowed_locations":  [
+                                  "travail"
+                              ],
+        "allowed_hours":  {
+                              "start":  10,
+                              "end":  18
+                          },
+        "required_conditions":  {
+                                    "phaseIn":  [
+                                                    "work"
+                                                ]
+                                },
+        "repeatable":  true,
+        "weight":  4,
+        "cooldown":  12,
+        "choices":  [
+                        {
+                            "id":  "dismiss_question",
+                            "text":  "Dismiss and tell them to figure it out",
+                            "duration":  1,
+                            "level_label":  "poor",
+                            "effects":  {
+                                            "pillars":  {
+                                                            "reseau_relationnel":  -3,
+                                                            "integrite":  -1
+                                                        },
+                                            "skills":  {
+                                                           "leadership":  -2,
+                                                           "management_equipe":  -2
+                                                       },
+                                            "satisfaction":  -1
+                                        },
+                            "feedback_text":  "Speed now reduced team learning and trust."
+                        },
+                        {
+                            "id":  "give_structured_guidance",
+                            "text":  "Give brief structured guidance with next steps",
+                            "duration":  1,
+                            "level_label":  "excellent",
+                            "effects":  {
+                                            "pillars":  {
+                                                            "reseau_relationnel":  3,
+                                                            "integrite":  1,
+                                                            "present":  1
+                                                        },
+                                            "skills":  {
+                                                           "leadership":  2,
+                                                           "management_equipe":  2,
+                                                           "relations_interpersonnelles":  1
+                                                       },
+                                            "satisfaction":  2
+                                        },
+                            "feedback_text":  "You scaled team capability with minimal time cost."
+                        }
+                    ]
+    },
+    {
+        "id":  "work_daily_planning_sync",
+        "phase":  "work",
+        "title":  "Daily Planning Sync",
+        "description":  "You can start the day with a clear plan or react to incoming noise.",
+        "category":  "planning",
+        "tags":  [
+                     "work",
+                     "planning",
+                     "execution"
+                 ],
+        "allowed_locations":  [
+                                  "travail",
+                                  "maison"
+                              ],
+        "allowed_hours":  {
+                              "start":  8,
+                              "end":  12
+                          },
+        "required_conditions":  {
+                                    "phaseIn":  [
+                                                    "work"
+                                                ]
+                                },
+        "repeatable":  true,
+        "weight":  5,
+        "cooldown":  8,
+        "choices":  [
+                        {
+                            "id":  "plan_top_three",
+                            "text":  "Plan top 3 priorities",
+                            "duration":  1,
+                            "level_label":  "good",
+                            "effects":  {
+                                            "pillars":  {
+                                                            "present":  2,
+                                                            "integrite":  1
+                                                        },
+                                            "skills":  {
+                                                           "comportement_professionnel":  2,
+                                                           "resolution_problemes":  1
+                                                       },
+                                            "satisfaction":  2
+                                        },
+                            "feedback_text":  "Clear priorities protected focus all day."
+                        },
+                        {
+                            "id":  "react_without_plan",
+                            "text":  "React to requests without planning",
+                            "duration":  1,
+                            "level_label":  "acceptable",
+                            "effects":  {
+                                            "pillars":  {
+                                                            "present":  -1
+                                                        },
+                                            "skills":  {
+                                                           "gestion_stress":  -1
+                                                       },
+                                            "satisfaction":  -1
+                                        },
+                            "feedback_text":  "Reactive mode increased context switching."
+                        }
+                    ]
+    },
+    {
+        "id":  "work_async_update_quality",
+        "phase":  "work",
+        "title":  "Async Update Quality",
+        "description":  "Your team needs a clear async status update.",
+        "category":  "communication",
+        "tags":  [
+                     "work",
+                     "async",
+                     "clarity"
+                 ],
+        "allowed_locations":  [
+                                  "travail",
+                                  "maison",
+                                  "cafe"
+                              ],
+        "allowed_hours":  {
+                              "start":  9,
+                              "end":  21
+                          },
+        "required_conditions":  {
+                                    "phaseIn":  [
+                                                    "work"
+                                                ]
+                                },
+        "repeatable":  true,
+        "weight":  4,
+        "cooldown":  9,
+        "choices":  [
+                        {
+                            "id":  "post_clear_update",
+                            "text":  "Post clear status with blockers and next steps",
+                            "duration":  1,
+                            "level_label":  "excellent",
+                            "effects":  {
+                                            "pillars":  {
+                                                            "reseau_relationnel":  2,
+                                                            "integrite":  1
+                                                        },
+                                            "skills":  {
+                                                           "comportement_professionnel":  2,
+                                                           "management_equipe":  1
+                                                       },
+                                            "satisfaction":  2
+                                        },
+                            "feedback_text":  "Clear updates reduced uncertainty across the team."
+                        },
+                        {
+                            "id":  "post_vague_update",
+                            "text":  "Post a vague update",
+                            "duration":  1,
+                            "level_label":  "poor",
+                            "effects":  {
+                                            "pillars":  {
+                                                            "reseau_relationnel":  -1,
+                                                            "present":  -1
+                                                        },
+                                            "skills":  {
+                                                           "comportement_professionnel":  -1
+                                                       },
+                                            "satisfaction":  -1
+                                        },
+                            "feedback_text":  "Ambiguity created follow-up churn."
+                        }
+                    ]
+    },
+    {
+        "id":  "work_quality_vs_speed_tradeoff",
+        "phase":  "work",
+        "title":  "Quality vs Speed Trade-off",
+        "description":  "A delivery is due soon and quality checks are incomplete.",
+        "category":  "delivery",
+        "tags":  [
+                     "work",
+                     "quality",
+                     "deadline"
+                 ],
+        "allowed_locations":  [
+                                  "travail"
+                              ],
+        "allowed_hours":  {
+                              "start":  9,
+                              "end":  19
+                          },
+        "required_conditions":  {
+                                    "phaseIn":  [
+                                                    "work"
+                                                ]
+                                },
+        "repeatable":  true,
+        "weight":  5,
+        "cooldown":  10,
+        "choices":  [
+                        {
+                            "id":  "ship_without_checks",
+                            "text":  "Ship without quality checks",
+                            "duration":  1,
+                            "level_label":  "poor",
+                            "effects":  {
+                                            "pillars":  {
+                                                            "integrite":  -2,
+                                                            "present":  -1
+                                                        },
+                                            "skills":  {
+                                                           "comportement_professionnel":  -1,
+                                                           "resolution_problemes":  -1
+                                                       },
+                                            "satisfaction":  -1
+                                        },
+                            "feedback_text":  "Fast release increased hidden risk."
+                        },
+                        {
+                            "id":  "trim_scope_keep_quality",
+                            "text":  "Trim scope and keep quality",
+                            "duration":  1,
+                            "level_label":  "good",
+                            "effects":  {
+                                            "pillars":  {
+                                                            "integrite":  2,
+                                                            "limites":  1,
+                                                            "present":  1
+                                                        },
+                                            "skills":  {
+                                                           "comportement_professionnel":  2,
+                                                           "resolution_problemes":  1
+                                                       },
+                                            "satisfaction":  2
+                                        },
+                            "feedback_text":  "You protected quality with realistic scope."
+                        }
+                    ]
+    },
+    {
+        "id":  "work_collaboration_repair",
+        "phase":  "work",
+        "title":  "Collaboration Repair",
+        "description":  "A misunderstanding with a teammate still affects collaboration.",
+        "category":  "conflict",
+        "tags":  [
+                     "work",
+                     "team",
+                     "repair"
+                 ],
+        "allowed_locations":  [
+                                  "travail",
+                                  "cafe"
+                              ],
+        "allowed_hours":  {
+                              "start":  10,
+                              "end":  20
+                          },
+        "required_conditions":  {
+                                    "phaseIn":  [
+                                                    "work"
+                                                ]
+                                },
+        "repeatable":  true,
+        "weight":  4,
+        "cooldown":  11,
+        "choices":  [
+                        {
+                            "id":  "repair_with_clarity",
+                            "text":  "Address the issue calmly and reset expectations",
+                            "duration":  1,
+                            "level_label":  "good",
+                            "effects":  {
+                                            "pillars":  {
+                                                            "reseau_relationnel":  3,
+                                                            "integrite":  1
+                                                        },
+                                            "skills":  {
+                                                           "gestion_conflits":  2,
+                                                           "relations_interpersonnelles":  2
+                                                       },
+                                            "satisfaction":  2
+                                        },
+                            "feedback_text":  "Repair effort improved trust and collaboration."
+                        },
+                        {
+                            "id":  "avoid_repair",
+                            "text":  "Avoid the conversation",
+                            "duration":  1,
+                            "level_label":  "acceptable",
+                            "effects":  {
+                                            "pillars":  {
+                                                            "reseau_relationnel":  -1,
+                                                            "present":  -1
+                                                        },
+                                            "skills":  {
+                                                           "gestion_conflits":  -1
+                                                       },
+                                            "satisfaction":  -1
+                                        },
+                            "feedback_text":  "Avoidance kept tension unresolved."
+                        }
+                    ]
+    },
+    {
+        "id":  "work_end_of_day_shutdown",
+        "phase":  "work",
+        "title":  "End-of-Day Shutdown",
+        "description":  "You can close the day intentionally or carry stress into the night.",
+        "category":  "recovery",
+        "tags":  [
+                     "work",
+                     "shutdown",
+                     "balance"
+                 ],
+        "allowed_locations":  [
+                                  "travail",
+                                  "maison"
+                              ],
+        "allowed_hours":  {
+                              "start":  18,
+                              "end":  23
+                          },
+        "required_conditions":  {
+                                    "phaseIn":  [
+                                                    "work"
+                                                ]
+                                },
+        "repeatable":  true,
+        "weight":  4,
+        "cooldown":  8,
+        "choices":  [
+                        {
+                            "id":  "shutdown_with_notes",
+                            "text":  "Do shutdown notes and disconnect",
+                            "duration":  1,
+                            "level_label":  "good",
+                            "effects":  {
+                                            "pillars":  {
+                                                            "besoins":  2,
+                                                            "limites":  2,
+                                                            "present":  1
+                                                        },
+                                            "skills":  {
+                                                           "gestion_stress":  2,
+                                                           "comportement_professionnel":  1
+                                                       },
+                                            "satisfaction":  2
+                                        },
+                            "feedback_text":  "Intentional shutdown improved recovery quality."
+                        },
+                        {
+                            "id":  "carry_stress_home",
+                            "text":  "Carry unresolved stress into evening",
+                            "duration":  1,
+                            "level_label":  "poor",
+                            "effects":  {
+                                            "pillars":  {
+                                                            "besoins":  -2,
+                                                            "positivite":  -2
+                                                        },
+                                            "skills":  {
+                                                           "gestion_stress":  -2
+                                                       },
+                                            "satisfaction":  -2
+                                        },
+                            "feedback_text":  "Unclosed loops drained your evening energy."
+                        }
+                    ]
+    },
+    {
+        "id":  "work_chain_project_kickoff",
+        "phase":  "work",
+        "title":  "Strategic Project Kickoff",
+        "description":  "You are assigned to lead a cross-team strategic initiative.",
+        "category":  "chain",
+        "tags":  [
+                     "work",
+                     "leadership",
+                     "strategy"
+                 ],
+        "allowed_locations":  [
+                                  "travail"
+                              ],
+        "allowed_hours":  {
+                              "start":  9,
+                              "end":  17
+                          },
+        "required_conditions":  {
+                                    "phaseIn":  [
+                                                    "work"
+                                                ]
+                                },
+        "repeatable":  false,
+        "weight":  3,
+        "cooldown":  0,
+        "choices":  [
+                        {
+                            "id":  "kickoff_with_alignment",
+                            "text":  "Run kickoff with scope, owners, and risks",
+                            "duration":  2,
+                            "level_label":  "excellent",
+                            "effects":  {
+                                            "pillars":  {
+                                                            "present":  2,
+                                                            "integrite":  2,
+                                                            "reseau_relationnel":  1
+                                                        },
+                                            "skills":  {
+                                                           "leadership":  2,
+                                                           "management_equipe":  2,
+                                                           "comportement_professionnel":  1
+                                                       },
+                                            "satisfaction":  3
+                                        },
+                            "set_flags":  [
+                                              "work_chain_started"
+                                          ],
+                            "next_event_id":  "work_chain_mid_sprint_risk",
+                            "feedback_text":  "You launched with clarity and shared ownership."
+                        },
+                        {
+                            "id":  "kickoff_without_structure",
+                            "text":  "Start execution without alignment",
+                            "duration":  1,
+                            "level_label":  "poor",
+                            "effects":  {
+                                            "pillars":  {
+                                                            "present":  -2,
+                                                            "reseau_relationnel":  -1
+                                                        },
+                                            "skills":  {
+                                                           "management_equipe":  -1,
+                                                           "resolution_problemes":  -1
+                                                       },
+                                            "satisfaction":  -1
+                                        },
+                            "feedback_text":  "Ambiguous kickoff created future risk."
+                        }
+                    ]
+    },
+    {
+        "id":  "work_chain_mid_sprint_risk",
+        "phase":  "work",
+        "title":  "Mid-Sprint Risk Spike",
+        "description":  "A dependency fails and the sprint scope is threatened.",
+        "category":  "chain",
+        "tags":  [
+                     "work",
+                     "risk",
+                     "delivery"
+                 ],
+        "allowed_locations":  [
+                                  "travail",
+                                  "cafe"
+                              ],
+        "allowed_hours":  {
+                              "start":  10,
+                              "end":  19
+                          },
+        "required_conditions":  {
+                                    "phaseIn":  [
+                                                    "work"
+                                                ],
+                                    "flagsAll":  [
+                                                     "work_chain_started"
+                                                 ]
+                                },
+        "repeatable":  false,
+        "weight":  2,
+        "cooldown":  0,
+        "choices":  [
+                        {
+                            "id":  "rebaseline_and_communicate",
+                            "text":  "Rebaseline plan and communicate trade-offs",
+                            "duration":  2,
+                            "level_label":  "good",
+                            "effects":  {
+                                            "pillars":  {
+                                                            "limites":  2,
+                                                            "integrite":  1,
+                                                            "present":  2
+                                                        },
+                                            "skills":  {
+                                                           "resolution_problemes":  2,
+                                                           "gestion_conflits":  1,
+                                                           "management_equipe":  1
+                                                       },
+                                            "satisfaction":  2
+                                        },
+                            "set_flags":  [
+                                              "work_chain_risk_managed"
+                                          ],
+                            "next_event_id":  "work_chain_stakeholder_demo",
+                            "feedback_text":  "You handled pressure with transparent trade-offs."
+                        },
+                        {
+                            "id":  "hide_risk_until_late",
+                            "text":  "Hide the risk and hope it resolves",
+                            "duration":  1,
+                            "level_label":  "poor",
+                            "effects":  {
+                                            "pillars":  {
+                                                            "integrite":  -3,
+                                                            "positivite":  -1
+                                                        },
+                                            "skills":  {
+                                                           "comportement_professionnel":  -2,
+                                                           "gestion_stress":  -1
+                                                       },
+                                            "satisfaction":  -2
+                                        },
+                            "feedback_text":  "Delayed transparency increased project fragility."
+                        }
+                    ]
+    },
+    {
+        "id":  "work_chain_stakeholder_demo",
+        "phase":  "work",
+        "title":  "Stakeholder Demo Day",
+        "description":  "Final demo to stakeholders decides project continuation.",
+        "category":  "chain",
+        "tags":  [
+                     "work",
+                     "demo",
+                     "milestone"
+                 ],
+        "allowed_locations":  [
+                                  "travail"
+                              ],
+        "allowed_hours":  {
+                              "start":  10,
+                              "end":  18
+                          },
+        "required_conditions":  {
+                                    "phaseIn":  [
+                                                    "work"
+                                                ],
+                                    "flagsAll":  [
+                                                     "work_chain_risk_managed"
+                                                 ]
+                                },
+        "repeatable":  false,
+        "weight":  2,
+        "cooldown":  0,
+        "choices":  [
+                        {
+                            "id":  "demo_with_story_and_metrics",
+                            "text":  "Demo with outcome story and metrics",
+                            "duration":  1,
+                            "level_label":  "excellent",
+                            "effects":  {
+                                            "pillars":  {
+                                                            "integrite":  2,
+                                                            "reseau_relationnel":  2,
+                                                            "positivite":  1
+                                                        },
+                                            "skills":  {
+                                                           "leadership":  2,
+                                                           "comportement_professionnel":  2,
+                                                           "relations_interpersonnelles":  1
+                                                       },
+                                            "satisfaction":  3
+                                        },
+                            "set_flags":  [
+                                              "work_cycle_complete"
+                                          ],
+                            "feedback_text":  "You completed the chain and reinforced leadership credibility."
+                        },
+                        {
+                            "id":  "demo_without_narrative",
+                            "text":  "Demo without a clear narrative",
+                            "duration":  1,
+                            "level_label":  "acceptable",
+                            "effects":  {
+                                            "pillars":  {
+                                                            "present":  -1,
+                                                            "reseau_relationnel":  -1
+                                                        },
+                                            "skills":  {
+                                                           "leadership":  -1,
+                                                           "relations_interpersonnelles":  -1
+                                                       },
+                                            "satisfaction":  -1
+                                        },
+                            "feedback_text":  "Work was visible, but impact was under-communicated."
+                        }
+                    ]
+    }
+]

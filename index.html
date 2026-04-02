@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mizan - Transition Life Simulator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar card">
+      <div>
+        <h1>Mizan</h1>
+        <p class="subtitle">Transition Life Simulator</p>
+      </div>
+      <div class="top-meta" id="topMeta"></div>
+      <div class="top-actions">
+        <button id="newGameBtn" class="btn secondary">New Game</button>
+        <button id="continueBtn" class="btn">Continue</button>
+        <button id="resetBtn" class="btn danger">Reset</button>
+      </div>
+    </header>
+
+    <main class="layout-grid">
+      <aside class="panel card" id="leftPanel">
+        <h2>Timeline</h2>
+        <div id="timelineView"></div>
+        <h3>Current Location</h3>
+        <div id="locationView" class="chip"></div>
+        <h3>Quick Move</h3>
+        <div id="locationButtons" class="chips-wrap"></div>
+      </aside>
+
+      <section class="panel card center-panel">
+        <div class="situation-head">
+          <h2 id="situationTitle">Welcome to Mizan</h2>
+          <span id="situationCategory" class="chip muted">Tutorial</span>
+        </div>
+        <p id="situationDescription" class="situation-description">
+          Build your balance across pillars, skills, and time as you move from school to work life.
+        </p>
+        <div id="situationMeta" class="situation-meta"></div>
+        <div id="choicesContainer" class="choices"></div>
+      </section>
+
+      <aside class="panel card" id="rightPanel">
+        <div class="stat-switch">
+          <button class="btn small active" data-filter="all">All</button>
+          <button class="btn small" data-filter="pillars">Pillars</button>
+          <button class="btn small" data-filter="skills">Skills</button>
+        </div>
+        <section id="pillarsSection">
+          <h2>Life Pillars</h2>
+          <div id="pillarsContainer" class="meters"></div>
+        </section>
+        <section id="skillsSection">
+          <h2>Soft Skills</h2>
+          <div id="skillsContainer" class="meters"></div>
+        </section>
+      </aside>
+    </main>
+
+    <section class="card bottom-panel">
+      <div class="bottom-head">
+        <h2>Activity Log</h2>
+        <label for="logSpeed">Log Speed</label>
+        <select id="logSpeed">
+          <option value="0">Instant</option>
+          <option value="250">Normal</option>
+          <option value="600">Slow</option>
+        </select>
+      </div>
+      <div id="feedbackView" class="feedback"></div>
+      <ul id="historyList" class="history-list"></ul>
+    </section>
+  </div>
+
+  <dialog id="summaryModal" class="summary-modal">
+    <h2>Daily Recap</h2>
+    <div id="summaryContent"></div>
+    <button id="closeSummaryBtn" class="btn">Continue to Next Day</button>
+  </dialog>
+
+  <dialog id="endingModal" class="summary-modal">
+    <h2>Final Evaluation</h2>
+    <div id="endingContent"></div>
+    <button id="restartAfterEnding" class="btn">Start New Journey</button>
+  </dialog>
+
+  <dialog id="tutorialModal" class="summary-modal">
+    <h2>How To Play</h2>
+    <p>Each decision consumes hours and shifts your pillars, skills, and satisfaction. Balance short-term pressure with long-term growth.</p>
+    <ol>
+      <li>Pick decisions from the center panel.</li>
+      <li>Watch time and location constraints.</li>
+      <li>Grow skills to unlock stronger responses.</li>
+      <li>Keep pillars balanced to protect Satisfaction.</li>
+    </ol>
+    <button id="closeTutorialBtn" class="btn">Start</button>
+  </dialog>
+
+  <script type="module" src="src/js/app.js"></script>
+</body>
+</html>

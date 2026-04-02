@@ -1,0 +1,56 @@
+[
+  {
+    "id": "maison",
+    "label": "Maison",
+    "description": "Planning, rest, and family context",
+    "phases": ["school", "transition", "work"]
+  },
+  {
+    "id": "ecole",
+    "label": "Ecole",
+    "description": "School responsibilities and peer dynamics",
+    "phases": ["school"]
+  },
+  {
+    "id": "bibliotheque",
+    "label": "Bibliotheque",
+    "description": "Focused study and deep work",
+    "phases": ["school", "transition"]
+  },
+  {
+    "id": "salle_de_sport",
+    "label": "Salle de sport",
+    "description": "Discipline and health routines",
+    "phases": ["school", "transition", "work"]
+  },
+  {
+    "id": "mosquee",
+    "label": "Mosquee",
+    "description": "Reflection and spiritual calibration",
+    "phases": ["school", "transition", "work"]
+  },
+  {
+    "id": "cafe",
+    "label": "Cafe",
+    "description": "Networking and informal communication",
+    "phases": ["school", "transition", "work"]
+  },
+  {
+    "id": "travail",
+    "label": "Travail",
+    "description": "Professional execution zone",
+    "phases": ["transition", "work"]
+  },
+  {
+    "id": "entretien",
+    "label": "Entretien",
+    "description": "Interview context with high stress",
+    "phases": ["transition"]
+  },
+  {
+    "id": "stage",
+    "label": "Stage",
+    "description": "Internship duties and adaptation",
+    "phases": ["transition"]
+  }
+]

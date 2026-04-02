@@ -1,0 +1,9 @@
+[
+  { "id": "integrite", "label": "Integrite", "color": "#5fc8b5", "start": 55 },
+  { "id": "besoins", "label": "Besoins", "color": "#f2b66d", "start": 55 },
+  { "id": "valeurs", "label": "Valeurs", "color": "#d88cf0", "start": 55 },
+  { "id": "positivite", "label": "Positivite", "color": "#7cd992", "start": 55 },
+  { "id": "limites", "label": "Limites", "color": "#6da7f2", "start": 55 },
+  { "id": "reseau_relationnel", "label": "Reseau relationnel", "color": "#f27f8c", "start": 55 },
+  { "id": "present", "label": "Present parfait", "color": "#88d5e6", "start": 55 }
+]

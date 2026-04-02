@@ -1,0 +1,87 @@
+[
+  {
+    "id": "balanced_success",
+    "title": "Balanced Successful Transition",
+    "description": "You reached work life with strong balance, sustainable habits, and healthy relationships.",
+    "advice": "Keep protecting your weakest pillar while mentoring others.",
+    "conditions": {
+      "phaseIn": ["work"],
+      "dayMin": 16,
+      "skills": {
+        "comportement_professionnel": { "min": 60 },
+        "gestion_stress": { "min": 55 },
+        "leadership": { "min": 55 }
+      },
+      "pillars": {
+        "integrite": { "min": 55 },
+        "besoins": { "min": 45 },
+        "reseau_relationnel": { "min": 50 }
+      }
+    }
+  },
+  {
+    "id": "skilled_burned_out",
+    "title": "Skilled But Burned Out",
+    "description": "Your performance is high, but your needs and limits are neglected.",
+    "advice": "Rebuild recovery routines and boundary-setting to sustain growth.",
+    "conditions": {
+      "phaseIn": ["work"],
+      "dayMin": 15,
+      "skills": {
+        "comportement_professionnel": { "min": 60 }
+      },
+      "pillars": {
+        "besoins": { "max": 30 },
+        "limites": { "max": 35 }
+      }
+    }
+  },
+  {
+    "id": "socially_strong_professionally_weak",
+    "title": "Socially Strong But Professionally Weak",
+    "description": "You maintained relationships but struggled with execution standards.",
+    "advice": "Strengthen planning and professional routines while keeping your social strengths.",
+    "conditions": {
+      "phaseIn": ["work"],
+      "dayMin": 15,
+      "skills": {
+        "relations_interpersonnelles": { "min": 58 },
+        "comportement_professionnel": { "max": 45 }
+      }
+    }
+  },
+  {
+    "id": "disciplined_isolated",
+    "title": "Disciplined But Isolated",
+    "description": "You built strict routines but your social network weakened.",
+    "advice": "Invest in trust-building and collaborative habits.",
+    "conditions": {
+      "phaseIn": ["work"],
+      "dayMin": 15,
+      "skills": {
+        "comportement_professionnel": { "min": 55 }
+      },
+      "pillars": {
+        "reseau_relationnel": { "max": 35 },
+        "limites": { "min": 60 }
+      }
+    }
+  },
+  {
+    "id": "unstable_low_satisfaction",
+    "title": "Unstable Path With Low Satisfaction",
+    "description": "Imbalance accumulated and your decision pattern stayed reactive.",
+    "advice": "Return to fundamentals: sleep, planning, emotional regulation, and support.",
+    "conditions": {
+      "phaseIn": ["work"],
+      "dayMin": 14,
+      "pillars": {
+        "integrite": { "max": 45 },
+        "present": { "max": 45 }
+      },
+      "skills": {
+        "gestion_stress": { "max": 40 }
+      }
+    }
+  }
+]
